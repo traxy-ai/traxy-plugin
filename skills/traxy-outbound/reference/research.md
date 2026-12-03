@@ -20,7 +20,7 @@ Research is how a message gets one true, specific detail about each lead, and ho
 - `research`: up to 6 sources from `researchSources` in the campaign context. Each has `source`, optional `keywords` (up to 10) and `windowDays`, and `extract` (what to read from it).
 - `webResearch`: one open-web instruction, run for every lead.
 - `details`: the facts to find. `key` is lower_snake_case. `type` is `TEXT` or `NUMBER`. `find` says how to decide the value **and when it must stay empty**.
-- `messages`: one text per message step. Placeholders: `{{key}}` for a detail, and `{{first_name}}`, `{{last_name}}`, `{{company}}`, `{{title}}` for the lead.
+- `messages`: one text per message step, at most 20, each at most 2,000 characters. Placeholders: `{{key}}` for a detail, and `{{first_name}}`, `{{last_name}}`, `{{company}}`, `{{title}}` for the lead. Traxy sends these. They are not the 5 texts `traxy_set_lead_messages` stores when you write.
 - `variants`: other message sets for some leads. Each has `key`, `label`, `when` (conditions on details: `EQ`, `NE`, `GT`, `GTE`, `LT`, `LTE`, `PRESENT`, `ABSENT`) and `messages`.
 - `whenMissing`: `SKIP` (default) gives nothing to a lead whose detail was not found. `FALLBACK` sends `fallbackMessages` instead (same count, no detail placeholders).
 - `writingNotes` and `maxWords`: how the messages should read.
@@ -39,7 +39,7 @@ When the person wants Traxy to write each message from a prompt, a prompt can re
 { "prompts": [{ "prompt": "Open with one specific thing you found, one line on the offer, a soft question. Under 120 words.", "research": true, "writeSubject": true, "whenNothingFound": "SKIP" }] }
 ```
 
-Emails Traxy writes can be up to 2,000 characters (a LinkedIn message 500); the prompt itself is up to 900. In test results each example has `facts` (what was found, with pages), the subject next to the message, and `littleFound: true` when the research found little and Traxy wrote from the profile. Use the research object below when you need other sources, typed details, variants or a precise skip rule.
+Emails Traxy writes can be up to 2,000 characters (a LinkedIn message 500, a subject Traxy writes 150); the prompt itself is up to 900. In test results each example has `facts` (what was found, with pages), the subject next to the message, and `littleFound: true` when the research found little and Traxy wrote from the profile. Use the research object below when you need other sources, typed details, variants or a precise skip rule.
 
 ## Writing research that gives a real signal
 

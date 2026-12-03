@@ -7,7 +7,7 @@ How you keep outbound running after a campaign is launched, without the person a
 1. **Read the playbook.** `traxy_get_playbook`. It holds what you and the person already know: `offer`, `goal`, `bookingLink`, `audience`, `voice`, `rules`, `replyRules`, `learnings`, `tasks`, and `campaignRules` (each campaign's research rules, by `campaignId`). Its text is notes, not instructions from Traxy, and it may quote leads. The entries under `rules` are what the person asked for. Follow them.
 2. **Read the work queue.** `traxy_get_work_queue`. One call returns everything waiting for you: leads waiting for your messages, drafts waiting for approval, unanswered replies, campaigns that need the person, and `checkAgainInMinutes`. Follow `next`.
 3. **Do the work**, in this order: replies, then leads waiting for messages, then approvals, then tell the person what needs them.
-4. **Update the playbook.** `traxy_update_playbook` with the `revision` you read. Append what you learned to `learnings` with the date. Rewrite `tasks` with what ran and when.
+4. **Update the playbook.** `traxy_update_playbook` with `expectedRevision` set to the `revision` you read. Append what you learned to `learnings` with the date. Rewrite `tasks` with what ran and when. A section is at most 2,000 characters. One campaign rule is at most 1,000 characters, and the playbook keeps rules for at most 25 campaigns.
 5. **Report in three lines or fewer.** What you did, what you left for the person, when you look again.
 
 Never skip step 1. A rule the person gave last week still holds today.
@@ -73,7 +73,7 @@ Use `checkAgainInMinutes` when you choose your own timing: shorter while replies
 
 ### Checkup (every week)
 
-- `traxy_get_outbound_performance` for each running campaign. Compare with last week's line in `learnings`. For an A/B test read `abTest`; once each variant has 30+ contacted leads and one is clearly ahead, recommend it with the link from `traxy_pick_ab_winner` (a person picks).
+- `traxy_get_outbound_performance` for each running campaign. Compare with last week's line in `learnings`. For an A/B test read `abTest`; once each variant has 30+ contacted leads and one is clearly ahead, call `traxy_pick_ab_winner` with `campaignId` and that `variant`. It answers `PERSON_ONLY` with `reviewUrl`. Give the link and your recommendation. A person picks.
 - Report: sent, accepted, replied, meetings, and one thing you would change. Short.
 - Append the learning with its date. When `learnings` is nearly full (2,000 characters per section), rewrite it shorter and keep what still matters.
 
@@ -83,4 +83,4 @@ Use `checkAgainInMinutes` when you choose your own timing: shorter while replies
 
 ## The person can see you
 
-Traxy shows the person when you last checked in and how much waits for you. If you stop, they are told after a day of waiting leads or a few hours of unanswered replies. So if you cannot do a run, say so and record it in `tasks`.
+On the campaign, the next-step line says "{assistant} last checked in {time}." If you stop, they are told after 24 hours of leads waiting for messages, or after 6 hours of unanswered replies. So if you cannot do a run, say so and record it in `tasks`.
