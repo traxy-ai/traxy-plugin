@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "traxy",
+  "version": "1.6.23",
+  "description": "Find warm leads and run LinkedIn and email outreach in traxy, and build a client report from that work. Connects to the traxy MCP server with OAuth.",
+  "author": {
+    "name": "traxy",
+    "url": "https://traxy.ai"
+  },
+  "homepage": "https://traxy.ai",
+  "repository": "https://github.com/traxy-ai/traxy-plugin",
+  "license": "MIT",
+  "keywords": ["traxy", "linkedin", "leads", "outreach", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "traxy",
+        "shortDescription": "Warm leads, outreach, and client reports from traxy.",
+        "longDescription": "Connects to the traxy MCP server with OAuth and includes the outbound and client-report skills. The package has no API key and no request headers.",
+        "developerName": "traxy",
+        "category": "Productivity",
+        "websiteURL": "https://traxy.ai",
+        "privacyPolicyURL": "https://traxy.ai/privacy-policy",
+        "termsOfServiceURL": "https://traxy.ai/terms-of-service",
+        "defaultPrompt": [
+          "Find leads who engaged with our content and draft a campaign.",
+          "Build this month's client report from traxy."
+        ],
+        "brandColor": "#a856f7",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

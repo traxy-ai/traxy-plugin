@@ -1,0 +1,21 @@
+{
+  "name": "traxy",
+  "displayName": "traxy",
+  "version": "1.6.23",
+  "description": "Find warm leads and run LinkedIn and email outreach in traxy, and build a client report from that work. Connects to the traxy MCP server with OAuth.",
+  "author": {
+    "name": "traxy",
+    "url": "https://traxy.ai"
+  },
+  "homepage": "https://traxy.ai",
+  "repository": "https://github.com/traxy-ai/traxy-plugin",
+  "license": "MIT",
+  "keywords": ["traxy", "linkedin", "leads", "outreach", "mcp"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://traxy.ai",
+  "privacyPolicyUrl": "https://traxy.ai/privacy-policy",
+  "termsOfServiceUrl": "https://traxy.ai/terms-of-service",
+  "network": {
+    "hosts": ["api.traxy.ai"]
+  }
+}
