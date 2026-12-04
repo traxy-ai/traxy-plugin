@@ -171,7 +171,7 @@ options are the fallback. Word the question so typing is the obvious move:
 
 - *That the retainer is producing pipeline* → `pipeline-defense`
 - *That we're building their presence with the right people* → `awareness-and-icp`
-- *A quick operational check for an engaged client* → `weekly-ops`
+- *A quick operational check for an responded client* → `weekly-ops`
 - *A quarterly review for their leadership* → `qbr`
 
 **Do not also ask for the purpose in prose in this turn.** That is the dropped-question failure
@@ -499,7 +499,7 @@ For an earlier-stage program where meetings are thin but the right people are ar
 contentPerformance, recommendation, methodology`
 
 ### `weekly-ops`
-Short, for an engaged contact who wants the week's movement. No narrative overhead.
+Short, for an responded contact who wants the week's movement. No narrative overhead.
 
 `headlines, hotLeads, namedAccounts, leadHandoff, methodology`
 

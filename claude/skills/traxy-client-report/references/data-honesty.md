@@ -15,7 +15,7 @@ Every figure in the report is exactly one of these, and the report says which.
 
 | Tier | Meaning | Examples |
 |---|---|---|
-| **Measured** | traxy observed it | engagements, lead tiers, ICP match, named accounts, posts, booked meetings (once the API exposes them) |
+| **Measured** | traxy observed it | responses, lead tiers, ICP match, named accounts, posts, booked meetings (once the API exposes them) |
 | **Reported** | The agency or client supplied it | close rate, average deal value, meeting outcomes typed in by hand |
 | **Modeled** | Arithmetic combining the above | estimated pipeline value, cost per qualified lead, projected ROI |
 
@@ -44,9 +44,9 @@ Never emit these, in any section, in any phrasing:
 
 - `sourced a dollar amount` · `generated a dollar amount in revenue` · `drove a dollar amount in pipeline` · `ROI of Nx`
 - any currency figure traxy did not observe, outside an explicit scenario block
-- any claim that engagement *caused* an outcome
+- any claim that response *caused* an outcome
 - attribution percentages ("LinkedIn drove 40% of pipeline")
-- **attributing market-wide engagement to the client's own content.** Under
+- **attributing market-wide response to the client's own content.** Under
   `selection.leads.scope: all-monitored`, leads come from across the watchlist, most of them
   from posts the client did not write. Describing them as "people who interacted with your posts"
   is the same failure as the currency bans above, counting people instead of dollars: a
@@ -73,7 +73,7 @@ authoritative on the wording; this one bans the claim.
 
 **The permitted influence claim is a count of documented contacts**, with a disclosed window:
 
-> "11 people at 6 ICP-matched accounts engaged 34 times in the 90 days before the meeting
+> "11 people at 6 ICP-matched accounts responded 34 times in the 90 days before the meeting
 > was booked."
 
 That is verifiable from traxy's own records. `a dollar amount influenced pipeline` is not, because traxy
@@ -81,33 +81,33 @@ cannot see opportunity dates or values.
 
 ## 4. Influence windows must be stated
 
-Only count engagements that carry a timestamp, and print the window used. Never claim
+Only count responses that carry a timestamp, and print the window used. Never claim
 influence over an event traxy cannot date.
 
-## 5. Never show engagement volume without ICP composition
+## 5. Never show response volume without ICP composition
 
-Raw reach and engagement totals alone are the classic vanity metric and sophisticated buyers
-penalise them. Every engagement figure is paired with the ICP-matched share and the account
+Raw reach and response totals alone are the classic vanity metric and sophisticated buyers
+penalise them. Every response figure is paired with the ICP-matched share and the account
 count. The template enforces this pairing; do not unpair it.
 
 ## 6. ICP match is a relevance filter, not a prediction
 
-**Do not claim ICP-matched engagement predicts revenue.** There is no credible public
+**Do not claim ICP-matched response predicts revenue.** There is no credible public
 evidence for it. Worse, the best independent marketing-science evidence cuts the other way:
 Ehrenberg-Bass work on B2B buying (Romaniuk et al., across US business insurance and UK
 business banking) finds the Duplication of Purchase Law holds in B2B and that narrow
 targeting is often counter-productive.
 
-Permitted framing: *"this is who engaged, and how many of them match the profile you told us
+Permitted framing: *"this is who responded, and how many of them match the profile you told us
 to target."* That is true, useful, and defensible. Anything stronger is borrowed confidence.
 
 ## 7. What the data cannot see: state it every time, and never name the tool
 
 The report carries a standing limitations block. Not boilerplate, specific:
 
-- This report measures public LinkedIn engagement and how closely the people engaging match the
+- This report measures public activity already recorded and how closely the people engaging match the
   buyer profile. It does not observe opportunities, CRM records, or closed revenue.
-- Engagement is not proven causation.
+- Response is not proven causation.
 - Figures here are not a measurement of revenue.
 - Where a window or denominator differs from the report period, that is stated inline.
 - Incomplete retrieval, unavailable sections, and stale collection are disclosed in the main
@@ -125,8 +125,8 @@ wording must not hide material limitations or imply unsupported completeness.
 ### The tool that produced the report is never named in it
 
 **The report is white-label. Write the limitation as a property of the data, never as a property
-of a named vendor.** "This report measures public LinkedIn engagement" says exactly as much as
-"traxy observes LinkedIn engagement" and costs the agency nothing.
+of a named vendor.** "This report measures public activity already recorded" says exactly as much as
+"traxy observes LinkedIn response" and costs the agency nothing.
 
 Naming the vendor tells the client which tool the agency resells, at the moment they are reading
 a document with the agency's logo on it. It also converts a limitation of the data into a

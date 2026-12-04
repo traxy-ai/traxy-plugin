@@ -133,11 +133,11 @@ fill only, a modeled series never appears here.
 **Argues:** the whole chain, in one picture, attention becoming conversations.
 **Tools:** none; composed from `contentPerformance`, `qualifiedLeads`, `bookedMeetings`.
 
-Stages, in order: **people engaged → qualified → priority → meetings booked.** Only stages
+Stages, in order: **people responded → qualified → priority → meetings booked.** Only stages
 whose data survived; the chain must stay monotonically decreasing.
 
 **Do not size the bars by count.** Stages span three orders of magnitude, in a real shape,
-1,284 engaged → 184 qualified → 21 priority → 9 meetings, so a width-proportional bar renders
+1,284 responded → 184 qualified → 21 priority → 9 meetings, so a width-proportional bar renders
 Priority at 1.6% and Meetings at 0.7% of the track: invisible, exactly where the reader should
 be looking. Instead:
 
@@ -234,7 +234,7 @@ Rendering, once available:
   reason the field exists: an agency reporting 14 booked when 6 no-showed will be caught by
   the client's own calendar, and that one discrepancy discredits every other number.
 - For each, the **documented contact count in a disclosed window before the booking**:
-  *"engaged 6 times in the 90 days before booking."* That is a permitted influence claim.
+  *"responded 6 times in the 90 days before booking."* That is a permitted influence claim.
   Never a percentage of credit, never a currency figure. See `data-honesty.md` §3.
 - Meetings become the hero figure and the lead tile when present.
 
@@ -285,7 +285,7 @@ before ranking (trap 8), and take every figure a client could add up from the le
 the account side (trap 7).
 
 **Heading: "Companies whose people are engaging."** Not "companies engaging with your content"
-unless `selection.leads.scope` is `own-posts`. Under `all-monitored` the engagement happened
+unless `selection.leads.scope` is `own-posts`. Under `all-monitored` the response happened
 across the monitored set, much of it on other people's posts, and the old heading asserted
 something the data does not support.
 
@@ -294,7 +294,7 @@ something the data does not support.
 | Column | What it is |
 |---|---|
 | Account | Company name |
-| People engaged (any level) | `leadCount`. Includes every tier, nurture and unqualified included |
+| People responded (any level) | `leadCount`. Includes every tier, nurture and unqualified included |
 | Of those, qualified or better | The subset that cleared the bar |
 | Avg match | Average ICP match |
 
@@ -302,7 +302,7 @@ something the data does not support.
 label.** Placing an all-tier count under a qualified-lead hero reads as eleven qualified people
 at that company when the truth may be eleven people at nurture level.
 
-**Required lead-in, above the table:** state that most engagement sits below the qualified bar,
+**Required lead-in, above the table:** state that most response sits below the qualified bar,
 so a large number in the first column is reach and not intent. One sentence, before the rows.
 
 **Render zero as "none", never as a dash.** A dash reads as "not measured" when the truth is
@@ -311,13 +311,13 @@ measured, and zero. That distinction is the whole point of the second column.
 Other rules:
 
 - Apply `excludePlaceholders`. Self-reported non-companies routinely top the raw list; in one
-  workspace "Stealth Startup" showed 110 engaged people, more than the next five named accounts
+  workspace "Stealth Startup" showed 110 responded people, more than the next five named accounts
   combined. **List what was excluded, with counts**, in the methodology companion.
 - Say a tail exists rather than implying the list is complete.
 
 ### The top row is often not a buying signal
 
-Default sort is by engagement volume, and under `all-monitored` scope the highest-volume
+Default sort is by response volume, and under `all-monitored` scope the highest-volume
 account is frequently **a competitor whose own staff interacted with their own post**. One live
 report surfaced eleven people at a named company, one of them that company's own Head of
 Marketing, who sits in the monitored set as a competitor. All eleven were nurture-band.
@@ -353,9 +353,9 @@ Name the counted profiles in `methodology` so the client can check the basis. Fl
   client's own by 50×, in one workspace a single monitored influencer post drew 7,226
   reactions against 1,416 across all 71 client posts. Including them inflates every figure
   while measuring content the client did not write.
-- Report volume and engagement separately, and compute engagements-per-post. Rising volume
-  with flat engagement is the most common real pattern and means something different from
-  rising engagement. Say which happened.
+- Report volume and response separately, and compute responses-per-post. Rising volume
+  with flat response is the most common real pattern and means something different from
+  rising response. Say which happened.
 - **Paraphrase posts, don't quote at length.** One clause on what it was about.
 - Link each top post to its `postUrl` on the date, when `options.includePostUrls` is true.
 - Authors with a confirmed zero posts render `0`; unavailable coverage is labeled unavailable.
@@ -528,7 +528,7 @@ These are labels, not an appendix. Removing them would make a number mean someth
 3. Every filter applied, with reasons for exclusions.
 4. Anything omitted for incompleteness, and why.
 5. Any metric whose window or denominator differs.
-6. That the tool measures engagement and qualification: not meetings-in-CRM, opportunities,
+6. That the tool measures response and qualification: not meetings-in-CRM, opportunities,
    or revenue.
 7. Whether competitor and influencer content was included.
 8. That contact details are withheld by design.

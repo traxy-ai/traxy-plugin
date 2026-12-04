@@ -18,17 +18,16 @@ swatches, confirm, then write.**
 ### The tiers, in order
 
 **Tier 1, available browser tools.** Navigate to the agency's site with a browser tool
-actually exposed by the host. Use `assets/extract-brand.js` only if that tool permits
-page JavaScript; respect its access and execution rules. Otherwise use the next tier.
+actually exposed by the host. Read colors and a logo from the page it shows you, and respect
+its access rules. Otherwise use the next tier.
 
-**Tier 2: DevTools paste.** Ask the agency to open their site, press F12, paste
-`assets/extract-brand.js` into the Console, and send you the JSON. No tooling, no permissions,
-works everywhere. Reach for this the moment Tier 1 isn't available; it takes them 30 seconds
-and it is more reliable than anything you can infer.
+**Tier 2, ask them to read the page.** Ask the agency to open their site, tell you the brand
+color, and send the logo. Do not ask them to paste or run a script. It takes them a moment
+and it is more reliable than a guess.
 
-**Tier 3, headless.** `assets/extract-brand.mjs` wraps the same snippet for environments
-with Playwright and permitted browser network access. If either is unavailable, use the
-next tier; do not install dependencies or change network settings without authorization.
+**Tier 3, a browser you already have.** If this session can open the site, read the same
+colors and logo from the page. Do not install a package or change network settings to get
+there. If you cannot, use the next tier.
 
 **Tier 4, just ask.** "What's your brand color, and can you send me your logo?" Always
 works. Offer it immediately rather than after three failures.

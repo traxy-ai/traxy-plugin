@@ -112,7 +112,7 @@ stays either way.
 
 **`workspaceOrgId` is the wrong-client guard.** Compare against `traxy_get_workspace_access`
 before generating. Mismatch → **stop and report**. Absent → state the connected org and lead
-count and ask. The MCP credential is pinned to one org and agencies switch connections between
+count and ask. The traxy sign-in is pinned to one organization and agencies switch connections between
 clients; a stale connection plus a fresh config is the exact recipe for a plausible, wrong
 report. Nobody eyeball-verifies a UUID, so the check is mechanical.
 
@@ -198,7 +198,7 @@ workspaces it does not line up. Observed in a live production watchlist:
   shortener as the company domain.
 
 So a report that assumes `TEAMMATE == the client's posting accounts` can silently attribute a
-competitor's post volume and engagement to the client. That is the "correct-looking, entirely
+competitor's post volume and response to the client. That is the "correct-looking, entirely
 wrong" failure class this skill exists to avoid, and unlike a wrong workspace it leaves no
 visible trace.
 
@@ -237,7 +237,7 @@ Same treatment as `publishingProfiles.confirmed`, for the same reason: there is 
 default, and getting it wrong leaves no trace in the finished report.
 
 **The gap between the two is not small.** In a live workspace an `all-monitored` count of 226
-qualified leads contained **3** who had interacted with a client post. The other 223 engaged
+qualified leads contained **3** who had interacted with a client post. The other 223 responded
 elsewhere in the monitored set. A report that counts the 226 and then describes them as people
 who interacted with the client's content is wrong by a factor of 75, while every individual figure
 in it stays accurate. That is exactly the failure this skill exists to prevent, and it shipped.
