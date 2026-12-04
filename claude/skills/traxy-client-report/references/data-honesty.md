@@ -42,7 +42,7 @@ not have, and one wrong point estimate discredits the whole document.
 
 Never emit these, in any section, in any phrasing:
 
-- `sourced $X` · `generated $X in revenue` · `drove $X in pipeline` · `ROI of Nx`
+- `sourced a dollar amount` · `generated a dollar amount in revenue` · `drove a dollar amount in pipeline` · `ROI of Nx`
 - any currency figure traxy did not observe, outside an explicit scenario block
 - any claim that engagement *caused* an outcome
 - attribution percentages ("LinkedIn drove 40% of pipeline")
@@ -76,7 +76,7 @@ authoritative on the wording; this one bans the claim.
 > "11 people at 6 ICP-matched accounts engaged 34 times in the 90 days before the meeting
 > was booked."
 
-That is verifiable from traxy's own records. `$X influenced pipeline` is not, because traxy
+That is verifiable from traxy's own records. `a dollar amount influenced pipeline` is not, because traxy
 cannot see opportunity dates or values.
 
 ## 4. Influence windows must be stated

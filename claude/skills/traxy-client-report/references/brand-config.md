@@ -112,7 +112,7 @@ stays either way.
 
 **`workspaceOrgId` is the wrong-client guard.** Compare against `traxy_get_workspace_access`
 before generating. Mismatch → **stop and report**. Absent → state the connected org and lead
-count and ask. The MCP credential is pinned to one org and agencies switch connections between
+count and ask. The traxy sign-in is pinned to one organization and agencies switch connections between
 clients; a stale connection plus a fresh config is the exact recipe for a plausible, wrong
 report. Nobody eyeball-verifies a UUID, so the check is mechanical.
 

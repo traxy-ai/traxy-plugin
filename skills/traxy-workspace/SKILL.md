@@ -2,12 +2,12 @@
 name: traxy-workspace
 description: Team, billing and integrations for a Traxy workspace. Read who is on the team, the plan and what is connected, and change them only after the person agrees. Use it when the user asks about teammates, invites, the plan, invoices, Slack, HubSpot, webhooks or another integration.
 metadata:
-  version: "1.6.25"
+  version: "1.6.26"
 ---
 
 # Traxy workspace
 
-Skill version 1.6.25. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Answer questions about the team, the plan and the connections. Change one of them only when the person asked for that change, and only after they agree to the exact change.
 

@@ -2,12 +2,12 @@
 name: traxy-account
 description: Run a weekly account audit on Traxy. Read the ideal customer and tune which criteria are Required or Preferred, and set each sender's daily connection-request limit between 0 and 50 (a new account starts at 20). Use it when the user asks for an account audit, ICP weights, who they sell to, or a sender or connection limit.
 metadata:
-  version: "1.6.25"
+  version: "1.6.26"
 ---
 
 # Traxy account
 
-Skill version 1.6.25. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Once a week, look at who the workspace sells to and how hard each LinkedIn account is sending. Change something only after the person agrees to that exact change.
 

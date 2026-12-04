@@ -2,12 +2,12 @@
 name: traxy-workspace
 description: Team, billing and integrations for a Traxy workspace. Read who is on the team, the plan and what is connected, and change them only after the person agrees. Use it when the user asks about teammates, invites, the plan, invoices, Slack, HubSpot, webhooks or another integration.
 metadata:
-  version: "1.6.25"
+  version: "1.6.26"
 ---
 
 # Traxy workspace
 
-Skill version 1.6.25. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Answer questions about the team, the plan and the connections. Change one of them only when the person asked for that change, and only after they agree to the exact change.
 
@@ -26,4 +26,4 @@ Do not invent a price, a seat count or a connection status. If the tool does not
 - You never resume a sequence a person paused. Do not call `traxy_resume_inbox_sequence`. Tell them they resume it on the Campaigns page. If a call answers `PERSON_ONLY`, give its `reviewUrl` and stop. Resuming a paused billing subscription is a billing change, not a sequence. It still needs the person's yes, or the link when the tool is person-only.
 - You cannot mark a meeting as booked. Do not say one was booked. Tell the person who agreed to meet and when.
 
-Never show API keys, tokens or authorization headers. Never show tool names, ids or raw errors to the person.
+Never show a secret or a sign-in value. Never show tool names, ids or raw errors to the person.
