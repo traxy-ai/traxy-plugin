@@ -2,12 +2,12 @@
 name: traxy-lead-flow
 description: Each day, check that today's lead volume is on pace for the day's target. Read the status, say whether the workspace is behind, and diagnose a low day. Fix it only after the person agrees. Use it when the user asks if leads are on pace, why volume is low, or for the daily lead check.
 metadata:
-  version: "1.6.26"
+  version: "1.6.27"
 ---
 
 # Traxy lead flow
 
-Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.27. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Once a day, check whether lead volume is on pace. The day's target is the one Traxy already set for each lead-finding automation. You do not invent a target and you do not count leads by paging through them.
 
@@ -33,6 +33,6 @@ A `targetSource` of `computed` means the number is the one the next delivery wou
 
 - If you write a lead's messages, at most 5 texts per lead.
 - You never resume a sequence a person paused. Do not call `traxy_resume_inbox_sequence`. Tell them they resume it on the Campaigns page. If a call answers `PERSON_ONLY`, give its `reviewUrl` and stop.
-- You cannot mark a meeting as booked. Do not say one was booked. Tell the person who agreed to meet and when.
+- Mark a meeting booked only when the person tells you a lead in a campaign booked one. Use `MARK_MEETING_BOOKED` on `traxy_act_on_campaign_leads` after they agree. Otherwise do not say one was booked. Tell the person who agreed to meet and when. If the call answers `NOT_AVAILABLE`, they mark it on the campaign's Leads tab.
 
 Never show tool names, ids or raw errors to the person.

@@ -2,14 +2,14 @@
 name: traxy-outbound
 description: Run outbound on Traxy through the traxy MCP server, from start to finish. Build a campaign, show sample messages and hand the person the review link to launch, then research each lead and write its messages yourself, add leads, approve drafts, answer replies, check results and keep it running on a schedule. Use it when the user asks for a campaign, outreach, messages to leads, approvals, replies or campaign results. Account audits, today's lead volume, creators to track, lead-list hygiene, and team, billing or integrations are other skills.
 metadata:
-  version: "1.6.26"
+  version: "1.6.27"
 ---
 
 # Traxy outbound
 
 Traxy finds warm leads (people who engaged with posts the customer tracks, scored against their ideal customer) and sends outreach to them on LinkedIn and email. You run that outreach. Traxy knows the leads. You know the customer's business. Put the two together.
 
-Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.27. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 ## Flow control
 

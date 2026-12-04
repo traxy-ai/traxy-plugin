@@ -16,7 +16,7 @@ directory.
 Use only tools advertised by the active MCP connection. Discover the available tools
 before calling them; reduced OAuth scopes can omit lead, content, analytics, watchlist,
 ICP, audience, or integration reads. The skill never grants access. If
-`traxy_get_workspace_access` is unavailable, stop until workspace identity can be
+the workspace in the traxy app (https://app.traxy.ai) is unavailable, stop until workspace identity can be
 verified. If another required tool is unavailable, omit its section and explain the gap.
 Never change scopes, enrich contacts, start qualification, or mutate workspace data to
 produce a report. This workflow reads existing data and writes local report files only.
@@ -36,7 +36,7 @@ same period and filters. Never derive an exact period count from the all-time su
 If no exact period count is available, omit total-based headlines and comparisons;
 a labeled selection of observed leads or posts can still make a useful report.
 
-Delivery state is not delivery history. `traxy_get_lead_delivery_state` returns at most
+Delivery state is not delivery history. the Leads page in the traxy app (https://app.traxy.ai/leads) returns at most
 100 current rows without a cursor; `deliveredAt` is each row's latest stored delivery
 (`lastDeliveredAt`). A later redelivery replaces the date of an earlier delivery.
 Only show a labeled partial selection of latest known delivery states, with their dates
@@ -366,10 +366,10 @@ The traxy sign-in is pinned to one organization. An agency covering several clie
 switches connections between runs, so a stale connection plus a fresh config produces a
 plausible, correct-looking, entirely wrong report. This is the worst failure this skill has.
 
-Call `traxy_get_workspace_access`. Then:
+Call the workspace in the traxy app (https://app.traxy.ai). Then:
 
 Compare `client.workspaceOrgId` against the `organizationId` field of the
-`traxy_get_workspace_access` response. Its `usage.apiVisibleLeadCount` is the lead count to
+the workspace in the traxy app (https://app.traxy.ai) response. Its `usage.apiVisibleLeadCount` is the lead count to
 quote, note that it is an **all-time** figure, so present it as "leads visible in this
 workspace", never as a figure for the reporting period.
 
@@ -429,7 +429,7 @@ why. This bites hardest on all-tier lead volume in large workspaces.
 retrieved lead IDs. Do not repeat at different page sizes to manufacture certainty.
 Without an authoritative count for the same cohort, omit exact period totals and
 percentage changes, and label any displayed breakdown as a partial observed selection.
-Use `traxy_get_workspace_access` only for its clearly labeled all-time visible count.
+Use the workspace in the traxy app (https://app.traxy.ai) only for its clearly labeled all-time visible count.
 
 **Both periods get queried.** Never derive a prior period by subtraction or estimate a change.
 

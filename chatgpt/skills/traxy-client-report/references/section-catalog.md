@@ -24,8 +24,8 @@ below describe observed limitations; they are not current workspace totals.
 
 1. **Tool output has a hard size limit, and the listing endpoints blow straight through it.**
    This is the first thing that will break a large workspace, and it kills the run rather than
-   skewing a figure. Measured on a 46,000-lead workspace: one `traxy_list_leads` call returned
-   ~148,000 characters; `traxy_list_analytics_posts` returned ~108,000 and ~84,000. Each lead
+   skewing a figure. Measured on a 46,000-lead workspace: one `traxy_find_leads` call returned
+   ~148,000 characters; Analytics in the traxy app (https://app.traxy.ai/analytics) returned ~108,000 and ~84,000. Each lead
    object carries the full profile, headline, company record and signal history, so a single
    page of 100 is enormous.
 
@@ -34,13 +34,13 @@ below describe observed limitations; they are not current workspace totals.
    handful of named rows a section actually prints. Never let raw lead or post objects back into
    the main context. Ask for the smallest page size that still finishes, and ask for the fields
    you need rather than the whole record where the endpoint allows it.
-2. **`traxy_get_analytics_dashboard` lead figures are all-time, not windowed.** It takes a
+2. **Analytics in the traxy app (https://app.traxy.ai/analytics) lead figures are all-time, not windowed.** It takes a
    `range` and returns a `windowStart`, which makes `leads.total` look period-scoped. It is
    not: in a 42,000-lead workspace, `range:"30d"` returns 42,000. Its `posts` counts *are*
    windowed. Use it for collection counts; never for lead counts.
-3. **`traxy_get_lead_counts` and `traxy_get_lead_stats` take no parameters.** All-time only.
+3. **the Leads page in the traxy app (https://app.traxy.ai/leads) and the Leads page in the traxy app (https://app.traxy.ai/leads) take no parameters.** All-time only.
    Their `averageIcpMatchPercent` is a lifetime average, never present it as a period metric.
-4. **`traxy_list_leads` returns no total count.** Use bounded cursor pagination,
+4. **`traxy_find_leads` returns no total count.** Use bounded cursor pagination,
    retaining only aggregates, deduplication IDs, and selected report rows. A truncated
    response, repeated cursor, failed page, or page budget means coverage is partial.
 5. **Do not infer exhaustiveness from pagination alone.** Timestamp boundary precision
@@ -70,7 +70,7 @@ below describe observed limitations; they are not current workspace totals.
 10. **`accountId` is base64 of the company name**, not an opaque id. `U2llcnJh` → `Sierra`.
    Fine to construct for a lookup; never present it as a stable identifier.
 11. **Delivery state is a bounded current snapshot, not an event history.**
-    `traxy_get_lead_delivery_state` accepts only an optional `leadId`, returns at most
+    the Leads page in the traxy app (https://app.traxy.ai/leads) accepts only an optional `leadId`, returns at most
     100 rows ordered by `updatedAt`, and has no cursor or reporting-period filter.
     Its `deliveredAt` is the stored `lastDeliveredAt`; a later redelivery can replace
     a date from the requested period. Neither a short response nor individual lead
@@ -82,7 +82,7 @@ below describe observed limitations; they are not current workspace totals.
 ## `executiveSummary`: measured
 
 **Argues:** whether this period was worth the money.
-**Tools:** `traxy_get_active_icp`, for the match criteria named in the opening paragraph.
+**Tools:** the ideal customer page in the traxy app (https://app.traxy.ai/icp), for the match criteria named in the opening paragraph.
 Everything else is composed from the sections below.
 
 Follow the opening-paragraph formula in `report-craft.md` §2c exactly, and pull the real ICP
@@ -159,7 +159,7 @@ hiding only the rows leaves an orphaned heading, which reads to a client as a br
 ## `qualifiedLeads`: measured
 
 **Argues:** the program produced qualified demand, and it moved.
-**Tools:** `traxy_list_leads`, using bounded pages with stable filters and opaque
+**Tools:** `traxy_find_leads`, using bounded pages with stable filters and opaque
 cursors. See completeness rules above: label retrieved rows as a partial selection unless
 an authoritative count for the same cohort reconciles the result. Do not present a
 partial breakdown as an exact period total or use it for a percentage change.
@@ -244,7 +244,7 @@ missing coverage. If a supported source confirms zero meetings for the period, r
 ## `leadHandoff`: measured current state
 
 **Shows:** a partial selection of the latest known delivery states for visible leads.
-**Tools:** `traxy_get_lead_delivery_state`. Do not read integration settings.
+**Tools:** the Leads page in the traxy app (https://app.traxy.ai/leads). Do not read integration settings.
 
 The delivery-state tool returns at most 100 rows, without a cursor. It accepts only an
 optional `leadId`, not a date range. Each row's `deliveredAt` is the latest stored success
@@ -277,9 +277,9 @@ or no latest dates inside the reporting window is not evidence of zero deliverie
 ## `namedAccounts`: measured
 
 **Argues:** recognizable companies have people active in the client's market.
-**Tools:** the period's leads from `traxy_list_leads` under a tier filter, grouped by company;
-then `traxy_get_account_report` once per surviving row for the all-tier reach column.
-`traxy_list_account_reports` supports bounded, sort-aware cursor pagination. A partial
+**Tools:** the period's leads from `traxy_find_leads` under a tier filter, grouped by company;
+then Analytics in the traxy app (https://app.traxy.ai/analytics) once per surviving row for the all-tier reach column.
+Analytics in the traxy app (https://app.traxy.ai/analytics) supports bounded, sort-aware cursor pagination. A partial
 selection is for discovery and ranking, never an exact denominator (trap 6). Group companies on domain with a normalized-name fallback
 before ranking (trap 8), and take every figure a client could add up from the lead side, not
 the account side (trap 7).
@@ -329,7 +329,7 @@ Do not let sort order make an argument the data does not.
 ## `contentPerformance`: measured
 
 **Argues:** what the client's team published, and what it earned.
-**Tools:** `traxy_list_analytics_posts`, once per period.
+**Tools:** Analytics in the traxy app (https://app.traxy.ai/analytics), once per period.
 
 **Requires `selection.publishingProfiles.confirmed: true`.** The watchlist mixes the client's
 people with competitors, influencers and often the agency's own staff, and `profileType` does
@@ -380,7 +380,7 @@ Name the counted profiles in `methodology` so the client can check the basis. Fl
 ## `coverage`: measured · **outcome-gated**
 
 **Argues:** the machine ran, and ran well.
-**Tools:** `traxy_get_analytics_dashboard` (posts only). Do not read tracked profiles, a qualification run, or sync status.
+**Tools:** Analytics in the traxy app (https://app.traxy.ai/analytics) (posts only). Do not read tracked profiles, a qualification run, or sync status.
 
 Also requires `publishingProfiles.confirmed`, "profiles monitored for you" means something
 different depending on whose accounts they are.

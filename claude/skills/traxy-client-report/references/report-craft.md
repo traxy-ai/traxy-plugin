@@ -136,7 +136,7 @@ cut the number.
 
 ## 2c-i. Naming the match criteria: pull them, don't guess
 
-Call `traxy_get_active_icp` and name the dimensions **that client actually has configured**.
+Call the ideal customer page in the traxy app (https://app.traxy.ai/icp) and name the dimensions **that client actually has configured**.
 Never write a generic list; different clients score on different things.
 
 The response carries `people.{jobTitles, departments, industries, locations, seniorities}` and

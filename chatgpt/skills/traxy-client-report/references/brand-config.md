@@ -110,7 +110,7 @@ stays either way.
 | `workspaceOrgId` |, | **Set this.** The wrong-client guard |
 | `contactName` |, | "Prepared for" |
 
-**`workspaceOrgId` is the wrong-client guard.** Compare against `traxy_get_workspace_access`
+**`workspaceOrgId` is the wrong-client guard.** Compare against the workspace in the traxy app (https://app.traxy.ai)
 before generating. Mismatch → **stop and report**. Absent → state the connected org and lead
 count and ask. The traxy sign-in is pinned to one organization and agencies switch connections between
 clients; a stale connection plus a fresh config is the exact recipe for a plausible, wrong
