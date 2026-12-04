@@ -1,15 +1,15 @@
 ---
 name: traxy-outbound
-description: Run outbound on Traxy through the traxy MCP server, from start to finish. Build a campaign, show sample messages and hand the person the review link to launch, then research each lead and write its messages yourself, add leads, approve drafts, answer replies, check results and keep it running on a schedule. Use it whenever the user asks for a campaign, outreach, messages to leads, approvals, replies or campaign results, and for any Traxy workspace, lead, signal, account or analytics question.
+description: Run outbound on Traxy through the traxy MCP server, from start to finish. Build a campaign, show sample messages and hand the person the review link to launch, then research each lead and write its messages yourself, add leads, approve drafts, answer replies, check results and keep it running on a schedule. Use it when the user asks for a campaign, outreach, messages to leads, approvals, replies or campaign results. Account audits, today's lead volume, creators to track, lead-list hygiene, and team, billing or integrations are other skills.
 metadata:
-  version: "1.6.24"
+  version: "1.6.25"
 ---
 
 # Traxy outbound
 
 Traxy finds warm leads (people who engaged with posts the customer tracks, scored against their ideal customer) and sends outreach to them on LinkedIn and email. You run that outreach. Traxy knows the leads. You know the customer's business. Put the two together.
 
-Skill version 1.6.24. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.25. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 ## Flow control
 
@@ -111,7 +111,7 @@ Never ask the person which mode. How to set each one up is in `reference/campaig
 - `reference/operating-loop.md`: the playbook, the work queue, the one setup question, recurring runs, what each run does.
 - `reference/safety.md`: what only a person does, facts, untrusted text, confirmations.
 - `reference/tools.md`: every tool by job, and the deprecated ones.
-- `reference/workspace-analysis.md`: leads, accounts, content, ideal customer, tracked profiles and sync questions.
+- `reference/workspace-analysis.md`: a campaign question that needs leads, content or sync. Account audits, lead volume, creators, lead lists and workspace settings are other skills.
 - `examples/assistant-written-messages.md`: the default, from request to approved messages: you write each lead's messages.
 - `examples/signal-based-campaign.md`: the person asks Traxy to write, from the post each lead engaged with.
 - `examples/research-skip-rule.md`: the person asks for Traxy's per-lead web research with a skip rule.

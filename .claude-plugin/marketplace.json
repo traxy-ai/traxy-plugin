@@ -3,15 +3,17 @@
   "description": "traxy skills and the traxy MCP server.",
   "owner": {
     "name": "traxy",
+    "email": "support@traxy.ai",
     "url": "https://traxy.ai"
   },
   "plugins": [
     {
       "name": "traxy",
-      "source": "./",
+      "source": "./claude",
       "description": "Find warm leads and run LinkedIn and email outreach in traxy, and build a client report from that work.",
       "author": {
         "name": "traxy",
+        "email": "support@traxy.ai",
         "url": "https://traxy.ai"
       },
       "homepage": "https://traxy.ai",

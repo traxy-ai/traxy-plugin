@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.25
+
+Five account skills join the package: a weekly account audit, a daily lead-volume check, a weekly creator pass, lead-list hygiene, and team, billing and integrations. The outbound skill no longer claims those jobs. `traxy_get_lead_flow` reads today's target and how many leads are in. An assistant still writes at most 5 message texts per lead, never resumes a sequence a person paused, and cannot mark a meeting as booked.
+
 ## 1.6.24
 
 The outbound skill matches the live tools. Listed-only clients run a found read through `traxy_call_tool` and a found change through `traxy_call_changing_tool`. A person-only tool returns `reviewUrl`. An assistant writes at most 5 message texts per lead. Launch is Launch campaign, then Launch campaign again in "Saved. Launch the campaign now?". The assistant never resumes a sequence a person paused.
