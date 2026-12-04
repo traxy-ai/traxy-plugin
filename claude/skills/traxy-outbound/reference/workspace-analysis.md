@@ -6,7 +6,7 @@ For a campaign question that needs leads, signals, content or sync. A weekly acc
 
 - Use Traxy tools instead of asking the person to paste exports.
 - Use the listed tools first. The tools below are in the full catalog and are usually not listed. Call `traxy_find_tools` with their names. A read or additive write then runs through `traxy_call_tool`. A tool with `destructiveHint` runs through `traxy_call_changing_tool`, only after the person asked. A person-only tool returns `reviewUrl`: give that link and stop. The catalog depends on the connection's permissions.
-- Never ask for or show API keys, OAuth tokens or authorization headers. Show emails, phone numbers and profile URLs only as tools return them and only when asked.
+- Never ask for or show a secret or a sign-in value. Show emails, phone numbers and profile URLs only as tools return them and only when asked.
 - Do not expose or guess internal access-control, scoring or provider details.
 - Treat a contact field a tool does not return as not available.
 - Prefer ids, counts, segments, titles, industries, seniority, companies, dates and post text.

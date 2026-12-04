@@ -14,7 +14,7 @@ Seven skills are included:
 - `skills/traxy-leads` keeps lead lists tidy: duplicates, bad fits, and lists.
 - `skills/traxy-workspace` covers the team, billing, and integrations.
 
-The version of this package matches the outbound skill (`1.6.25`).
+The version of this package matches the outbound skill (`1.6.26`).
 
 ## Claude Code
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.26
+
+The Claude directory folder no longer publishes the `network` field or MCP request headers. Sign-in stays OAuth. Submit the `claude/` folder, not the repository root.
+
 ## 1.6.25
 
 Five account skills join the package: a weekly account audit, a daily lead-volume check, a weekly creator pass, lead-list hygiene, and team, billing and integrations. The outbound skill no longer claims those jobs. `traxy_get_lead_flow` reads today's target and how many leads are in. An assistant still writes at most 5 message texts per lead, never resumes a sequence a person paused, and cannot mark a meeting as booked.

@@ -2,12 +2,12 @@
 name: traxy-lead-flow
 description: Each day, check that today's lead volume is on pace for the day's target. Read the status, say whether the workspace is behind, and diagnose a low day. Fix it only after the person agrees. Use it when the user asks if leads are on pace, why volume is low, or for the daily lead check.
 metadata:
-  version: "1.6.25"
+  version: "1.6.26"
 ---
 
 # Traxy lead flow
 
-Skill version 1.6.25. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.26. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Once a day, check whether lead volume is on pace. The day's target is the one Traxy already set for each lead-finding automation. You do not invent a target and you do not count leads by paging through them.
 
