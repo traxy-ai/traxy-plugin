@@ -1,5 +1,7 @@
 # Section catalog
 
+The report describes research the workspace already has, including imported lists. It does not recommend outreach. Every message needs the person's approval, and campaigns launch in the traxy app.
+
 Every section: what it argues, its tool calls, its provenance tier, which filters apply, and
 when to omit it. The agency picks from this list in the interview; the config's `sections`
 array holds the result, in order.
@@ -64,9 +66,7 @@ below describe observed limitations; they are not current workspace totals.
    domain, falling back to a normalized name** (case-folded, trimmed of emoji, punctuation and
    legal suffixes) when no domain is present. Merge before you rank, or the ranking is wrong
    too.
-9. **`traxy_get_organization_audience` has its own window and denominator.** Accepts only
-   `7d`/`30d`/`90d` anchored to now, and counts observed audience profiles, which exceeds the
-   lead count. Label both. It can time out, retry once before omitting.
+9. **Omit audience figures.** This connection does not include that read.
 10. **`accountId` is base64 of the company name**, not an opaque id. `U2llcnJh` → `Sierra`.
    Fine to construct for a lookup; never present it as a stable identifier.
 11. **Delivery state is a bounded current snapshot, not an event history.**
@@ -203,11 +203,9 @@ actionable in one click, and it is what makes this section the one clients actua
 
 ## `bookedMeetings`: measured · **PLACEHOLDER, not yet available**
 
-**Argues:** the strongest claim in the report, engagement became a conversation.
+**Argues:** the strongest claim in the report, a meeting that was booked.
 
-**Status as of this writing: the traxy MCP surface does not expose booked meetings.** A sweep
-of all 36 tools found no meetings tool, no calendar integration type (available types are
-HEYREACH, ZAPIER, N8N, SLACK, WEBHOOK), no meeting disposition, and no meeting signal type.
+**Status as of this writing: the traxy MCP surface does not expose booked meetings.** A sweep of the tools found no meetings tool, no meeting disposition, and no meeting signal type.
 The feature is expected imminently.
 
 **Until it lands:** omit the section and state that booked-meeting data is unavailable when
@@ -246,7 +244,7 @@ missing coverage. If a supported source confirms zero meetings for the period, r
 ## `leadHandoff`: measured current state
 
 **Shows:** a partial selection of the latest known delivery states for visible leads.
-**Tools:** `traxy_get_lead_delivery_state`, `traxy_get_integrations_status`.
+**Tools:** `traxy_get_lead_delivery_state`. Do not read integration settings.
 
 The delivery-state tool returns at most 100 rows, without a cursor. It accepts only an
 optional `leadId`, not a date range. Each row's `deliveredAt` is the latest stored success
@@ -320,7 +318,7 @@ Other rules:
 ### The top row is often not a buying signal
 
 Default sort is by engagement volume, and under `all-monitored` scope the highest-volume
-account is frequently **a competitor whose own staff engaged with their own post**. One live
+account is frequently **a competitor whose own staff interacted with their own post**. One live
 report surfaced eleven people at a named company, one of them that company's own Head of
 Marketing, who sits in the monitored set as a competitor. All eleven were nurture-band.
 
@@ -366,8 +364,8 @@ Name the counted profiles in `methodology` so the client can check the basis. Fl
 
 ## `audience`: measured
 
-**Argues:** the right kind of people are engaging.
-**Tools:** `traxy_get_organization_audience` per dimension: `title`, `companySize`, `industry`.
+**Argues:** who is already on the recorded lists.
+**Tools:** none on this connection. Omit this section.
 
 - **Accepts no profile or account scoping.** If `selection` narrows the report, say so here
   this section covers the whole workspace while the others don't.
@@ -382,8 +380,7 @@ Name the counted profiles in `methodology` so the client can check the basis. Fl
 ## `coverage`: measured · **outcome-gated**
 
 **Argues:** the machine ran, and ran well.
-**Tools:** `traxy_get_watchlist_summary`, `traxy_get_analytics_dashboard` (posts only),
-`traxy_get_latest_qualification_run`, `traxy_get_sync_status`.
+**Tools:** `traxy_get_analytics_dashboard` (posts only). Do not read tracked profiles, a qualification run, or sync status.
 
 Also requires `publishingProfiles.confirmed`, "profiles monitored for you" means something
 different depending on whose accounts they are.

@@ -30,7 +30,7 @@ The same addition from the shell, as documented for Claude Code:
 claude plugin marketplace add traxy-ai/traxy-plugin
 ```
 
-Install the plugin id `traxy@traxy`. For a Claude plugin directory submission, submit the `claude/` subfolder, not the repository root. That folder holds `.claude-plugin/plugin.json`, the icon, Markdown skills, a README, and the license. The MCP server is inline in that plugin file (`type` `http`, the server URL above), with no headers. Claude Code also accepts `streamable-http` as an alias of `http` on the root `.mcp.json`, which remains for a checkout of the whole package. Cursor, Grok Bot, Codex, and ChatGPT keep using the root layout.
+Install the plugin id `traxy@traxy`. For a Claude plugin directory submission, submit the `claude/` subfolder, not the repository root. That folder is version 0.2.0, the same version as `chatgpt/`, with the same four skills. It holds `.claude-plugin/plugin.json`, the icon, Markdown skills, a README, and the license. The MCP server is inline in that plugin file (`type` `http`, `https://api.traxy.ai/api/v1/mcp/claude`), with no headers and no `network` field. The root `.mcp.json` stays on `https://api.traxy.ai/api/v1/mcp` for a checkout of the whole package. Cursor, Grok Bot, and Codex keep using the root layout.
 
 ## Cursor and Grok Bot
 
@@ -58,15 +58,15 @@ url = "https://api.traxy.ai/api/v1/mcp"
 
 ## ChatGPT
 
-Add a custom MCP server and use this URL, including the path:
+The ChatGPT submission is the `chatgpt/` folder, not this repository root. That folder is its own portable plugin (`plugin.json` with `extensions.com.openai`, `mcp.json`, and `skills/`) at version 0.2.0. Its MCP server is:
 
 ```text
-https://api.traxy.ai/api/v1/mcp
+https://api.traxy.ai/api/v1/mcp/chatgpt
 ```
 
-ChatGPT's docs for that form are [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [Add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server). There is no separate ChatGPT manifest beyond the portable plugin (`plugin.json`, `mcp.json`, and `skills/`). A custom connector loads the MCP server. The skills are part of the plugin package, not part of the URL alone.
+Sign-in is OAuth. The listing is for research and campaigns on imported lists. Every message needs your approval, and campaigns launch in the traxy app. Skills in that folder are the account, imported lists, the workspace, and the client report. Cursor, Grok Bot, and Codex keep using this repository root and `https://api.traxy.ai/api/v1/mcp`.
 
-Publishing into the plugin directory shared by ChatGPT and Codex is a submission of this package in OpenAI's plugin flow. This repository does not submit itself.
+ChatGPT's docs for a custom connector are [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [Add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server). This repository does not submit itself to OpenAI.
 
 ## Sign-in
 

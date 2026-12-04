@@ -48,7 +48,7 @@ Never emit these, in any section, in any phrasing:
 - attribution percentages ("LinkedIn drove 40% of pipeline")
 - **attributing market-wide engagement to the client's own content.** Under
   `selection.leads.scope: all-monitored`, leads come from across the watchlist, most of them
-  from posts the client did not write. Describing them as "people who engaged with your posts"
+  from posts the client did not write. Describing them as "people who interacted with your posts"
   is the same failure as the currency bans above, counting people instead of dollars: a
   quantity that was measured, attached to a cause that was not. In one live report this made a
   3-out-of-226 result read as 226. See `report-craft.md` §2c for the branch that prevents it
@@ -67,7 +67,7 @@ refuse natural phrasing about counts.
 **But whether a count may be attributed to the client's own content is decided by
 `selection.leads.scope`, never by what the metric is called.** Under `own-posts`, "your content
 drove 226 qualified leads" is a measured fact. Under `all-monitored` it is the banned claim
-directly above, because most of those people engaged with posts the client did not write. Check
+directly above, because most of those people interacted with posts the client did not write. Check
 what was actually queried, then use the branch in `report-craft.md` §2c. That file is
 authoritative on the wording; this one bans the claim.
 

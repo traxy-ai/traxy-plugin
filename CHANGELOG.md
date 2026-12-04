@@ -2,7 +2,7 @@
 
 ## 1.6.26
 
-The Claude directory folder no longer publishes the `network` field or MCP request headers. Sign-in stays OAuth. Submit the `claude/` folder, not the repository root.
+The Claude directory folder no longer publishes the `network` field or MCP request headers. Sign-in stays OAuth. Submit the `claude/` folder, not the repository root. The `chatgpt/` folder is a separate package at version 0.2.0 for the ChatGPT submission. It is not this version.
 
 ## 1.6.25
 

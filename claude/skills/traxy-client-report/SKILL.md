@@ -1,9 +1,11 @@
 ---
 name: traxy-client-report
-description: Build a white-label, agency-branded client report from traxy data (qualified leads and who they are, ICP engagement, named accounts, content performance, booked meetings) as a standalone HTML file that prints cleanly to PDF. Runs an adaptive interview to choose sections, branding, and cadence on first use, then reuses the saved config. Use whenever the user types /traxy-client-report, asks for a "traxy report", "client report", "white label report", "branded report", "monthly report for my client", "ROI report", "export traxy results", "report I can send to my client", or asks to show a client what traxy produced this period. Also use when an agency or consultant needs to package traxy results for someone who does not have a traxy login, wants to set up a recurring client report, or wants to change what their report contains. Prefer this skill over ad-hoc summaries whenever the output is going to a third party rather than the traxy user themselves.
+description: Build a white-label, agency-branded client report from traxy data (people and companies, imported lists, named accounts, content performance, booked meetings) as a standalone HTML file that prints cleanly to PDF. The report does not recommend outreach. Runs an adaptive interview to choose sections, branding, and cadence on first use, then reuses the saved config. Use whenever the user types /traxy-client-report, asks for a "traxy report", "client report", "white label report", "branded report", "monthly report for my client", "ROI report", "export traxy results", "report I can send to my client", or asks to show a client what traxy produced this period. Also use when an agency or consultant needs to package traxy results for someone who does not have a traxy login, wants to set up a recurring client report, or wants to change what their report contains. Prefer this skill over ad-hoc summaries whenever the output is going to a third party rather than the traxy user themselves.
 ---
 
 # traxy client report
+
+This edition reports research the workspace already has, including imported lists. It does not recommend outreach, and it does not send anything. Every message needs the person's approval, and campaigns launch in the traxy app.
 
 ## Connection, permissions, and completeness
 
@@ -434,7 +436,7 @@ Use `traxy_get_workspace_access` only for its clearly labeled all-time visible c
 **Apply identical filters to both windows.** Filtering one and not the other manufactures a
 change that did not happen. Build the filter object once and pass the same one to both.
 
-**Never enrich.** `traxy_enrich_lead_contact` acquires new contact data on the client's account. Report what exists.
+**Never enrich.** Do not acquire new contact data on the client's account. Report what exists.
 
 **Never create a commitment the agency can fail against** (`report-craft.md` §8b). No targets
 or goal tracking, no agency fee or anything derived from it, no projection a client can hold
@@ -471,7 +473,7 @@ modeled figure is allowed to appear.
    `all-monitored`, leads came from across the watchlist and mostly from posts the client did
    not write. The opening paragraph branches on this (`report-craft.md` §2c) and must carry the
    split between own-post and elsewhere engagement. Never describe `all-monitored` leads as
-   people who engaged with the client's content, and never let the accounts table sit under a
+   people who interacted with the client's content, and never let the accounts table sit under a
    heading that implies it.
 1. **State facts; never grade the agency.** No "step back", no "disappointing", no verdict on
    the period. If a soft month needs explaining, that is the agency's own words or nothing.
