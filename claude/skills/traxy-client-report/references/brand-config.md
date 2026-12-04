@@ -228,7 +228,7 @@ listed with counts in `methodology`.
 
 **Which posts do the counted leads come from?**
 
-- **`own-posts`** counts only leads that engaged with the client's own posts, meaning the
+- **`own-posts`** counts only leads that interacted with the client's own posts, meaning the
   profiles in `publishingProfiles`.
 - **`all-monitored`** counts leads from anywhere in the watchlist, which includes competitor
   and influencer posts.
@@ -237,9 +237,9 @@ Same treatment as `publishingProfiles.confirmed`, for the same reason: there is 
 default, and getting it wrong leaves no trace in the finished report.
 
 **The gap between the two is not small.** In a live workspace an `all-monitored` count of 226
-qualified leads contained **3** who had engaged with a client post. The other 223 engaged
+qualified leads contained **3** who had interacted with a client post. The other 223 engaged
 elsewhere in the monitored set. A report that counts the 226 and then describes them as people
-who engaged with the client's content is wrong by a factor of 75, while every individual figure
+who interacted with the client's content is wrong by a factor of 75, while every individual figure
 in it stays accurate. That is exactly the failure this skill exists to prevent, and it shipped.
 
 `all-monitored` is legitimate and often correct. It is how a lead-finding program works and

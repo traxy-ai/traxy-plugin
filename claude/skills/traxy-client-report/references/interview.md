@@ -348,7 +348,7 @@ never infer it from a config value.
 
 > "And do you want your client on this email too? If so it stops being an internal copy, I'd
 > prepare it as a draft in your Gmail so you can add a note and send it yourself, rather than
-> it going out automatically."
+> it being sent without you."
 
 → `delivery.clientRecipients`. Empty by default.
 
@@ -380,9 +380,7 @@ generate a report into a session nobody opens.
 
 The one question you cannot skip, and the one that needs its own turn.
 
-Call `traxy_list_watchlist_profiles`. **A real watchlist runs to dozens of profiles and will
-not fit `AskUserQuestion`'s four options**, so present it as a numbered list in an ordinary
-message and take numbers back as free text:
+Do not read or change tracked profiles. Ask the person which accounts the client posts from, by name, in an ordinary message:
 
 > Which of these does Northwind Labs post from? Reply with the numbers.
 >
@@ -412,7 +410,7 @@ content sections are omitted rather than guessed.
 **Then ask the scope question, in the same turn.** It has no default and it decides what the
 report is allowed to claim:
 
-> "And should the lead numbers count only people who engaged with {client}'s own posts, or
+> "And should the lead numbers count only people who interacted with {client}'s own posts, or
 > everyone who came out of the program across all the accounts we monitor for them?"
 
 - *Only their own posts* → `selection.leads.scope: "own-posts"`
@@ -521,9 +519,7 @@ Sets `period.mode: "qbr"` and a quarter-length window.
 
 ## 3. Resolving what they said into config
 
-**Profile names → ids.** `traxy_list_watchlist_profiles`, then map. If a name matches nothing
-or matches more than one, **ask**, never guess, never silently drop. A dropped profile
-shrinks every content figure with no visible trace.
+**Profile names → ids.** Use only names the person gave. If a name is ambiguous, **ask**, never guess, never silently drop. Do not look names up on a tracked-profile list.
 
 **Color.** Accept `#1F3A5F`, `1F3A5F`, `rgb(…)`, or a plain word. Run the contrast check in
 `brand-config.md` §4 and tell them in one line if you moved the color off text.

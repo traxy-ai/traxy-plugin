@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "traxy",
+  "version": "0.2.0",
+  "description": "Research people and companies and draft campaigns from imported lists. Every message needs your approval, and campaigns launch in the traxy app. Connects with OAuth.",
+  "author": {
+    "name": "traxy",
+    "email": "support@traxy.ai",
+    "url": "https://traxy.ai"
+  },
+  "homepage": "https://traxy.ai",
+  "repository": "https://github.com/traxy-ai/traxy-plugin",
+  "license": "MIT",
+  "keywords": [
+    "traxy",
+    "leads",
+    "campaigns",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "traxy",
+        "shortDescription": "Lead research and campaigns",
+        "longDescription": "Research people and companies, work from imported lists, and draft campaigns you review in traxy. Every message needs your approval, and campaigns launch in the traxy app. Sign-in is OAuth. The package has no API key.",
+        "developerName": "traxy",
+        "category": "Productivity",
+        "websiteURL": "https://traxy.ai",
+        "privacyPolicyURL": "https://traxy.ai/privacy-policy",
+        "termsOfServiceURL": "https://traxy.ai/terms-of-service",
+        "defaultPrompt": [
+          "Draft a campaign for a list I imported.",
+          "Show me who is on this list and what we know about them."
+        ],
+        "brandColor": "#a856f7",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

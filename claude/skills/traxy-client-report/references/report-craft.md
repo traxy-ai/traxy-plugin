@@ -72,7 +72,7 @@ Good hero metrics, all absolute, none capable of reading as a failure:
 |---|---|
 | `qualifiedLeads` | "226 qualified leads, across 224 companies" |
 | `meetingsBooked` | "9 meetings booked from LinkedIn engagement" |
-| `namedAccounts` | "224 companies engaged with your content" |
+| `namedAccounts` | "224 companies interacted with your content" |
 | `programToDate` | A verified cumulative count over the explicitly covered dates |
 | `peopleReached` | "4,180 people from your target market engaged" |
 
@@ -91,7 +91,7 @@ produces a report where every figure is accurate and every claim about them is f
 ### Under `own-posts` scope
 
 > **Your content drove {N} qualified leads in {Month} from {M} companies.** They're people who
-> engaged with your posts and match the buyer profile you're targeting. **The average match was
+> interacted with your posts and match the buyer profile you're targeting. **The average match was
 > {P}%**, scored on {the criteria, named}.
 
 ### Under `all-monitored` scope
@@ -100,7 +100,7 @@ The leads did not come from the client's posts, so the copy cannot say they did.
 the program actually did, then give the split:
 
 > **{N} qualified leads came out of the program in {Month}, across {M} companies.** They're
-> people active in your market who match the buyer profile you're targeting: **{a} engaged with
+> people active in your market who match the buyer profile you're targeting: **{a} interacted with
 > your own posts and {b} engaged elsewhere in the conversations we monitor for you.** The
 > average match was {P}%, scored on {the criteria, named}.
 
@@ -112,7 +112,7 @@ destroys the report is implying they came from the client's content.
 ### The claim that broke this
 
 An earlier version of this file defended "your content drove" on the grounds that *"a qualified
-lead in this system is, by definition, someone who engaged with that content."* **That is false
+lead in this system is, by definition, someone who interacted with that content."* **That is false
 under `all-monitored` scope, which is the common case.** The definitional shortcut was the
 error, and it let a report ship claiming 226 leads came from a client's content when 3 had.
 
@@ -221,11 +221,11 @@ company names does work that "4,200 impressions" cannot: it converts an abstract
 metric into something the client recognizes, can verify, and can act on. Report **which**
 ICP-fit companies engaged, which are new this period, and which are engaging repeatedly.
 
-Rank by conversion, not only volume. Six people engaged with four qualified beats eighteen with
+Rank by conversion, not only volume. Six people interacted with four qualified beats eighteen with
 one, and the default volume ranking hides exactly that.
 
 **And check what the top row actually is before leading with it.** Under `all-monitored` scope
-the highest-volume account is often a monitored competitor whose own staff engaged with their
+the highest-volume account is often a monitored competitor whose own staff interacted with their
 own post. Sorted to the top under a qualified-lead hero it reads as a company in market, and it
 is not one. Say so in the note or drop the row. A list of recognizable names does powerful work,
 which is exactly why a wrong name in it does damage.
