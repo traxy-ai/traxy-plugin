@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.27
+
+An assistant can mark a lead in a campaign as meeting booked, or as replied, after the person tells it so and agrees, with `traxy_act_on_campaign_leads`. It works after the lead's sequence finished too. traxy is turning it on gradually; until then the call answers `NOT_AVAILABLE` and the person marks the lead in traxy. The `claude/` and `chatgpt/` folders do not include that tool, so their skills still leave marking to the person.
+
 ## 1.6.26
 
 The Claude directory folder no longer publishes the `network` field or MCP request headers. Sign-in stays OAuth. Submit the `claude/` folder, not the repository root. The `chatgpt/` folder is a separate package at version 0.2.0 for the ChatGPT submission. It is not this version.

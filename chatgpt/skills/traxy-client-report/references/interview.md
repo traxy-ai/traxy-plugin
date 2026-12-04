@@ -97,7 +97,7 @@ If they only give one, ask for the other. Don't guess an agency name from their 
 
 ### Exchange 2: verify the workspace (traxy, no question)
 
-Now `traxy_get_workspace_access`, and say it in their terms:
+Now the workspace in the traxy app (https://app.traxy.ai), and say it in their terms:
 
 > "The connected traxy workspace has 12,480 visible leads across 14 monitored profiles, is
 > that Northwind Labs?"
