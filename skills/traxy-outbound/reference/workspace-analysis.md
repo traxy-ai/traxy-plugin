@@ -1,6 +1,6 @@
 # Workspace analysis
 
-For questions that are not about running outreach: leads, signals, accounts, content, the ideal customer, tracked profiles, the Traxy agent and sync.
+For a campaign question that needs leads, signals, content or sync. A weekly account audit, today's lead volume, creators to track, lead-list hygiene, and team, billing or integrations are other skills. Do not take those jobs from here.
 
 ## Guardrails
 

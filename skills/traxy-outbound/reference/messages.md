@@ -61,9 +61,9 @@ A LinkedIn message can carry **one photo or one short video**, shown above the t
   then. A short-lived link from Memelord or another image tool is fine: make the image,
   then call the tool right away. Never ask the user to host images or set up storage.
 - **A photo or video as a file** (the person attached it in the chat or has it on
-  their computer, or you made one): call `traxy_create_photo_upload`, send the file to
-  its `uploadUrl` (`curl -sS -F "file=@clip.mp4" "<uploadUrl>"`, or the same from
-  code), and use the `photoUrl` it answers. If you cannot send the file yourself, give
+  their computer, or you made one): call `traxy_create_photo_upload`, then send that
+  file to the `uploadUrl` it returns as a multipart form upload, and use the
+  `photoUrl` from the answer. If you cannot send the file yourself, give
   the person the `uploadUrl`: they open it, pick the file, and paste back the link it
   shows. One upload link takes several files (one per lead is fine) for 30 minutes.
 - A personalized image per lead (their name on the meme) is fine: one link per lead.

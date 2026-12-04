@@ -4,16 +4,21 @@ Skills and the MCP connector for traxy. One package works with Claude Code, Curs
 
 The MCP server is `https://api.traxy.ai/api/v1/mcp`. Sign-in is OAuth, using the metadata the server publishes. This package has no API key, no client secret, and no request headers.
 
-Two skills are included:
+Seven skills are included:
 
 - `skills/traxy-outbound` runs outreach: audience, campaign draft, messages, replies, and results.
 - `skills/traxy-client-report` builds a client report from traxy data.
+- `skills/traxy-account` audits the account each week: ideal customer and sender connection limits.
+- `skills/traxy-lead-flow` checks each day that lead volume is on pace for the day's target.
+- `skills/traxy-creators` finds creators to track and drops ones that produce no leads.
+- `skills/traxy-leads` keeps lead lists tidy: duplicates, bad fits, and lists.
+- `skills/traxy-workspace` covers the team, billing, and integrations.
 
-The version of this package matches the outbound skill (`1.6.24`).
+The version of this package matches the outbound skill (`1.6.25`).
 
 ## Claude Code
 
-The marketplace file is `.claude-plugin/marketplace.json` and the plugin file is `.claude-plugin/plugin.json`. In Claude Code:
+The marketplace file is `.claude-plugin/marketplace.json`. Its plugin source is `./claude`, so this installs the Claude directory folder:
 
 ```text
 /plugin marketplace add traxy-ai/traxy-plugin
@@ -25,7 +30,7 @@ The same addition from the shell, as documented for Claude Code:
 claude plugin marketplace add traxy-ai/traxy-plugin
 ```
 
-Install the plugin id `traxy@traxy`. The skills load from `skills/`. The MCP server loads from `.mcp.json` (`type` `http`, the server URL above). Claude Code also accepts `streamable-http` as an alias of `http`.
+Install the plugin id `traxy@traxy`. For a Claude plugin directory submission, submit the `claude/` subfolder, not the repository root. That folder holds `.claude-plugin/plugin.json`, the icon, Markdown skills, a README, and the license. The MCP server is inline in that plugin file (`type` `http`, the server URL above), with no headers. Claude Code also accepts `streamable-http` as an alias of `http` on the root `.mcp.json`, which remains for a checkout of the whole package. Cursor, Grok Bot, Codex, and ChatGPT keep using the root layout.
 
 ## Cursor and Grok Bot
 
@@ -70,8 +75,16 @@ The server is OAuth only. Clients discover the authorization server from the MCP
 traxy accepts these callbacks without an extra allowlist entry:
 
 - Claude on the web: `https://claude.ai/api/mcp/auth_callback` and `https://claude.com/api/mcp/auth_callback`
-- ChatGPT, when it uses the stable redirect: `https://chatgpt.com/connector_platform_oauth_redirect`
-- Cursor: `cursor://anysphere.cursor-mcp/oauth/callback` and `https://www.cursor.com/agents/mcp/oauth/callback`
+- ChatGPT, the stable redirect: `https://chatgpt.com/connector_platform_oauth_redirect`
+- ChatGPT, a per-connection callback: origin exactly `https://chatgpt.com` and a path of `/connector/oauth` or `/connector/oauth/<rest>` (no query, no fragment, no other host)
+- Grok Bot, from the shared Cursor/Grok OAuth client: `https://grok.com/connectors-oauth-exchange-code/` (exact, including the final slash)
+- Cursor: `cursor://anysphere.cursor-mcp/oauth/callback`, `https://www.cursor.com/agents/mcp/oauth/callback` and `https://www.cursor.com/bot/mcp/oauth/callback`
 - A loopback redirect on `localhost` or `127.0.0.1` with an explicit port (Claude Code, Codex, and the Cursor desktop app use this shape)
 
-If sign-in stops with a redirect error, the client used a callback traxy has not allowed yet. ChatGPT can use a per-connection callback (`https://chatgpt.com/connector/oauth/...`) when the authorization server does not advertise issuer identification. Grok Bot's callback is not in the built-in list. Those two need a change on traxy's side before sign-in can succeed.
+If sign-in stops with a redirect error, the client used a callback traxy has not allowed yet. Another https origin can be added with `CUSTOMER_MCP_OAUTH_ALLOWED_REDIRECT_ORIGINS`. That list is extra: the callbacks above do not need an entry.
+
+## Docs and support
+
+Documentation is at https://docs.traxy.ai. Email support@traxy.ai, or use the contact form at https://traxy.ai/contact.
+
+The client-report skill uses Playwright or a browser to read a site's branding and to render the report PDF.
