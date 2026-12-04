@@ -141,7 +141,7 @@ The evidence is good, but a rule nobody fails has not been shown to work. Test i
 > 70 of the 124 founders can join; 54 are already in another campaign. It sends from Dana's LinkedIn and each message waits for approval.
 >
 > Review and launch here: https://app.traxy.ai/campaigns/drafts/d1fd…
-> Open it, check the examples, press Save, then Launch campaign.
+> Open it, check the audience and the steps, press Launch campaign, then press Launch campaign again in Saved. Launch the campaign now? Save draft only keeps it for later.
 
 ## If the person says "launch it"
 

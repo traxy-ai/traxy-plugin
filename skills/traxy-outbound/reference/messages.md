@@ -39,9 +39,7 @@ LinkedIn messages, one right after the other.
 - **Never fake a chain with line breaks.** A text with blank lines is one message with
   blank lines in it. Traxy stores it as one message and answers with the warning
   `LOOKS_LIKE_CHAIN`; if separate messages were meant, send that lead again with a list.
-- Only a LinkedIn message step you write per lead takes a chain: its `messageSteps`
-  entry has `chain: { maxParts: 5, maxPartLength: 8000 }`. An email, a connection note
-  and a campaign's fixed text are always one text (`chain: null`).
+- Only a LinkedIn message step you write per lead takes a chain. The draft step is saved with `chain: []`. `messageSteps` then has `chain: { maxParts: 5, maxPartLength: 8000 }`. An email, a connection note and one fixed text are `chain: null`. A fixed LinkedIn message can carry up to 4 more fixed texts on the step (`chain` on the draft step), 5 parts in all, the same for every lead.
 - Each part stands alone: one thought, no greeting repeated, no sign-off on every part.
   The last part carries the one ask.
 - The person sees each part as its own bubble in the campaign and can edit, add or
@@ -77,17 +75,17 @@ A LinkedIn message can carry **one photo or one short video**, shown above the t
 | Where | Limit |
 | --- | --- |
 | LinkedIn connection note | Leave it empty: a request without a note is accepted more often. Add one only if the person asks (at most 300 characters). Mention once, in one line, that they can ask for one. It is the same text for everyone, never written per lead. |
-| LinkedIn message | Only to a connection. A message Traxy writes for a lead is at most 500 characters. Keep yours under that too. |
-| Research message template | 2,000 characters, at most 20 messages per campaign (one per step). |
+| LinkedIn message | Only to a connection. A message Traxy writes for a lead is at most 500 characters. A message you write is at most 8,000 characters (`maxLength` on `messageSteps`). |
+| Research message template | 2,000 characters, at most 20 messages per campaign (one per step). Those are `personalization.research.messages`, which Traxy sends. They are not the 5 texts `traxy_set_lead_messages` accepts. |
 | Prompt for a message Traxy writes | 900 characters. |
-| Email | Plain text. Subject at most 300 characters; keep it under 6 words. Traxy adds the mailbox signature and the unsubscribe line, so write no sign-off and no sender name. |
+| Email | Plain text. The shared subject on `emailCadence` is at most 300 characters; a subject Traxy writes per lead is at most 150. Keep a subject under 6 words. Traxy adds the mailbox signature and the unsubscribe line, so write no sign-off and no sender name. An email Traxy writes is at most 2,000 characters. One you write is at most 8,000. |
 | Inbox reply | Plain text. A LinkedIn reply can carry one photo or video (`photoUrl`, see Photos and videos above); an email reply cannot. No other attachments. |
 
 Variables in fixed text: `{{first_name}}`, `{{last_name}}`, `{{company}}`. A variable Traxy cannot fill for a lead is refused, so check the lead has the field. A message written for one lead (by you or by Traxy) takes no variables: write the names out.
 
 Spintax `{Hi|Hello}` (nested allowed) works in fixed texts and subjects: each lead gets one option, the same every time. In a message you write for one lead it is rendered when stored, so pick the words yourself instead; unbalanced braces are refused (`INVALID_SPINTAX`).
 
-`{{custom.key}}` is filled from that lead's `customFields` (keys lowercase letters, digits and underscores; up to 20 per lead, 500 characters each), in your messages and in the campaign's own texts; a lead without that key is refused (`UNFILLED_PLACEHOLDER`).
+`{{custom.key}}` is filled from that lead's `customFields`. A key starts with a letter, then lowercase letters, digits and underscores, at most 40 characters. At most 20 keys per lead, each value at most 500 characters. They fill your messages and the campaign's own texts. A lead without that key is refused (`UNFILLED_PLACEHOLDER`).
 
 The draft result has `lint`: step problems such as a note that is too long or an unfilled placeholder. Fix every lint item before you test.
 

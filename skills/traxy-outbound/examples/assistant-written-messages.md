@@ -42,7 +42,7 @@ Nothing can be stored before a person launches. `traxy_list_campaign_leads` with
 > **(two more)**
 >
 > Review and launch here: https://app.traxy.ai/campaigns/drafts/…
-> Open it, press Save, then Launch campaign. Once it is live I write everyone's message and they wait for your approval.
+> Open it, press Launch campaign, then press Launch campaign again in Saved. Launch the campaign now? Save draft only keeps it for later. Once it is live I write everyone's message and they wait for your approval.
 
 Stop here. Do not call a launch tool.
 

@@ -33,7 +33,7 @@ traxy_update_playbook
       Checkup: Mondays 09:00. Last run: not yet.
 ```
 
-**Assistant:** Done. Three recurring runs are set up: replies every 2 hours, messages every morning at 8, a report on Mondays. You can see when I last checked in on the Campaigns page.
+**Assistant:** Done. Three recurring runs are set up: replies every 2 hours, messages every morning at 8, a report on Mondays. On the campaign, the next-step line shows when I last checked in.
 
 An assistant that cannot schedule says so, gives the three prompts from `reference/operating-loop.md` for the person to schedule, and writes `Nothing scheduled (2026-11-18). The person was given the three prompts.` in `tasks`.
 

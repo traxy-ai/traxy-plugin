@@ -9,7 +9,7 @@ Two skills are included:
 - `skills/traxy-outbound` runs outreach: audience, campaign draft, messages, replies, and results.
 - `skills/traxy-client-report` builds a client report from traxy data.
 
-The version of this package matches the outbound skill (`1.6.23`).
+The version of this package matches the outbound skill (`1.6.24`).
 
 ## Claude Code
 
