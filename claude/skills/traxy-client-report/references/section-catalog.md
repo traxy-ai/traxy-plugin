@@ -24,8 +24,7 @@ below describe observed limitations; they are not current workspace totals.
 
 1. **Tool output has a hard size limit, and the listing endpoints blow straight through it.**
    This is the first thing that will break a large workspace, and it kills the run rather than
-   skewing a figure. Measured on a 46,000-lead workspace: one `traxy_find_leads` call returned
-   ~148,000 characters; Analytics in the traxy app (https://app.traxy.ai/analytics) returned ~108,000 and ~84,000. Each lead
+   skewing a figure. A full lead or post listing is too big to pull into this connection. Use `traxy_find_leads` for one page of at most 200 leads. Post totals are in Analytics in the traxy app (https://app.traxy.ai/analytics). Each lead
    object carries the full profile, headline, company record and signal history, so a single
    page of 100 is enormous.
 
@@ -40,9 +39,7 @@ below describe observed limitations; they are not current workspace totals.
    windowed. Use it for collection counts; never for lead counts.
 3. **the Leads page in the traxy app (https://app.traxy.ai/leads) and the Leads page in the traxy app (https://app.traxy.ai/leads) take no parameters.** All-time only.
    Their `averageIcpMatchPercent` is a lifetime average, never present it as a period metric.
-4. **`traxy_find_leads` returns no total count.** Use bounded cursor pagination,
-   retaining only aggregates, deduplication IDs, and selected report rows. A truncated
-   response, repeated cursor, failed page, or page budget means coverage is partial.
+4. **`traxy_find_leads` returns one page and no total count.** There is no cursor and no next page. Pass `rules`, and optionally `query`, `icpMatchRange`, `sort`, `sortOrder`, and `limit` (at most 200). Do not pass `dateFrom`, `dateTo`, `leadTiers`, `dispositions`, `monitoredProfileIds`, or `page`. Narrow with rules and label the page partial.
 5. **Do not infer exhaustiveness from pagination alone.** Timestamp boundary precision
    can omit leads. Repeating the sweep at different page sizes does not repair the
    invariant or establish a total. Without an authoritative count for the exact same
@@ -159,22 +156,15 @@ hiding only the rows leaves an orphaned heading, which reads to a client as a br
 ## `qualifiedLeads`: measured
 
 **Argues:** the program produced qualified demand, and it moved.
-**Tools:** `traxy_find_leads`, using bounded pages with stable filters and opaque
-cursors. See completeness rules above: label retrieved rows as a partial selection unless
-an authoritative count for the same cohort reconciles the result. Do not present a
-partial breakdown as an exact period total or use it for a percentage change.
+**Tools:** `traxy_find_leads`. One call returns one page of at most 200 rows. There is no next page and no cursor. Pass `rules` (match all or any; each rule is a field, an operator, and a value), and optionally `query`, `icpMatchRange`, `sort`, `sortOrder`, and `limit` (at most 200). Do not pass `dateFrom`, `dateTo`, `leadTiers`, `dispositions`, `monitoredProfileIds`, or `page`. If a date or tier limit cannot be written as a rule, say the page is not an exact period total. Do not present the page as an exact period total or a percentage change.
 
 ```jsonc
-{ "dateFrom": "<period.dateFrom>", "dateTo": "<period.dateTo>",
-  "leadTiers": "<selection.leads.tiers>",
-  "dispositions": "<selection.leads.dispositions>",
-  "minIcpMatchPercent": "<selection.leads.minIcpMatchPercent>",
-  "monitoredProfileIds": "<resolved ids>", "limit": 100 }
+{ "title": "Qualified leads",
+  "rules": { "match": "all", "rules": [] },
+  "limit": 200 }
 ```
 
-Pass `page.nextCursor` back **verbatim**, never re-encode it. Tally tiers yourself and verify
-unique ids across pages; duplicate or skipped pages are the usual cause of a count that looks
-slightly off.
+Narrow `rules` to the cohort the person asked for. Do not ask for another page.
 
 **Omit when:** neither period completed a full count.
 
@@ -277,10 +267,7 @@ or no latest dates inside the reporting window is not evidence of zero deliverie
 ## `namedAccounts`: measured
 
 **Argues:** recognizable companies have people active in the client's market.
-**Tools:** the period's leads from `traxy_find_leads` under a tier filter, grouped by company;
-then Analytics in the traxy app (https://app.traxy.ai/analytics) once per surviving row for the all-tier reach column.
-Analytics in the traxy app (https://app.traxy.ai/analytics) supports bounded, sort-aware cursor pagination. A partial
-selection is for discovery and ranking, never an exact denominator (trap 6). Group companies on domain with a normalized-name fallback
+**Tools:** one page from `traxy_find_leads` (at most 200 rows, no cursor), grouped by company. Account-report totals are not on this connection. Open Analytics in the traxy app (https://app.traxy.ai/analytics). A partial selection is for discovery, never an exact denominator. Group companies on domain with a normalized-name fallback
 before ranking (trap 8), and take every figure a client could add up from the lead side, not
 the account side (trap 7).
 
