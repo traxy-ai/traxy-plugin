@@ -472,7 +472,7 @@ modeled figure is allowed to appear.
 0. **Check `selection.leads.scope` before writing a word of the summary.** Under
    `all-monitored`, leads came from across the watchlist and mostly from posts the client did
    not write. The opening paragraph branches on this (`report-craft.md` §2c) and must carry the
-   split between own-post and elsewhere engagement. Never describe `all-monitored` leads as
+   split between the client's own posts and posts elsewhere. Never describe `all-monitored` leads as
    people who interacted with the client's content, and never let the accounts table sit under a
    heading that implies it.
 1. **State facts; never grade the agency.** No "step back", no "disappointing", no verdict on
@@ -494,7 +494,7 @@ Mechanics:
   the on-primary decision and every contrast check, and stop if a check fails.
 - **Never name the tool that produced the report.** The report, the how-to-read companion and
   the email are white-label: the limitation is a property of the data ("this report measures
-  public LinkedIn engagement"), never of a named vendor. `data-honesty.md` §7. The exception is
+  public activity already recorded"), never of a named vendor. `data-honesty.md` §7. The exception is
   when traxy *is* the client, where it is the subject of the report rather than the tool behind
   it.
 - **No em dashes in anything the client reads** (`report-craft.md` §2c-ii). Grep the finished

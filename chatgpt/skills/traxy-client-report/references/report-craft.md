@@ -71,10 +71,10 @@ Good hero metrics, all absolute, none capable of reading as a failure:
 | Choice | Reads as |
 |---|---|
 | `qualifiedLeads` | "226 qualified leads, across 224 companies" |
-| `meetingsBooked` | "9 meetings booked from LinkedIn engagement" |
+| `meetingsBooked` | "9 meetings booked from LinkedIn response" |
 | `namedAccounts` | "224 companies interacted with your content" |
 | `programToDate` | A verified cumulative count over the explicitly covered dates |
-| `peopleReached` | "4,180 people from your target market engaged" |
+| `peopleReached` | "4,180 people from your target market responded" |
 
 The subtitle under the hero carries **scale or context, never a delta.** "across 224 companies"
 not "down 31%".
@@ -101,7 +101,7 @@ the program actually did, then give the split:
 
 > **{N} qualified leads came out of the program in {Month}, across {M} companies.** They're
 > people active in your market who match the buyer profile you're targeting: **{a} interacted with
-> your own posts and {b} engaged elsewhere in the conversations we monitor for you.** The
+> your own posts and {b} responded elsewhere in the conversations we monitor for you.** The
 > average match was {P}%, scored on {the criteria, named}.
 
 **The split is required, not optional.** Two queries produce it: the same count run unscoped,
@@ -177,7 +177,7 @@ the tell. Rewrite instead, and there is almost always a better construction hidi
 | Instead of | Write |
 |---|---|
 | "226 leads, up from 180" | "226 leads, up from 180" |
-| "Volume rose, engagement fell" | "Volume rose. Engagement fell." |
+| "Volume rose, response fell" | "Volume rose. Response fell." |
 | "Three accounts converted, Sierra, Plaid and Loop" | "Three accounts converted: Sierra, Plaid and Loop" |
 | "The strongest month so far, by some margin" | "The strongest month so far, by some margin" |
 | "This estimate, built on your inputs, is not measured" | "This estimate is built on your inputs and is not measured" |
@@ -193,8 +193,7 @@ rest of the fingerprint: opening a sentence with "Notably," or "Importantly,"; t
 just X, it's Y" construction; "delve", "leverage" as a verb, "robust", "seamless"; and closing a
 section with a summarizing sentence that adds nothing.
 
-**Check before delivery.** Grep the finished file for the character. The template's own
-instruction comment is stripped at build time and does not count.
+**Check before delivery.** Grep the finished file for the character. A comment you leave in the file does not count. The words the client can read do.
 
 ## 2d. Write for someone who has never used traxy
 
@@ -204,11 +203,11 @@ term is either translated or explained on first use.
 | Never print | Write instead |
 |---|---|
 | "Priority tier" / "PRIORITY" | "strongest matches", or explain: "our top scoring band" |
-| "Qualified lead" (unexplained) | "qualified lead, someone who engaged and matches the profile you're targeting" (explain once, then use freely) |
+| "Qualified lead" (unexplained) | "qualified lead, someone who responded and matches the profile you're targeting" (explain once, then use freely) |
 | "ICP match 82%" | "82% match to your ideal customer profile", expand the acronym on first use |
 | "NURTURE / UNQUALIFIED" | omit entirely; these are internal scoring bands |
 | "monitored profiles" | "the accounts we track for you" |
-| "engagement signals" | "likes, comments and reposts" |
+| "response signals" | "likes, comments and reposts" |
 | "watchlist" | never appears in a client report |
 | "measured / reported / modeled" chips | keep, but the provenance key in `methodology` explains them in plain words |
 
@@ -220,7 +219,7 @@ traxy knowledge, rewrite it.
 This is the single strongest move available with traxy's data. A list of twelve recognizable
 company names does work that "4,200 impressions" cannot: it converts an abstract activity
 metric into something the client recognizes, can verify, and can act on. Report **which**
-ICP-fit companies engaged, which are new this period, and which are engaging repeatedly.
+ICP-fit companies responded, which are new this period, and which are engaging repeatedly.
 
 Rank by conversion, not only volume. Six people interacted with four qualified beats eighteen with
 one, and the default volume ranking hides exactly that.
@@ -479,5 +478,5 @@ nobody is composing. If a section is not carrying an argument, cut it.
   directionally useful, not neutral.
 - Buell & Norton, "The Labor Illusion," *Management Science* 57(9), effort visibility, and
   its reversal on bad outcomes.
-- Vendasta churn study, 100k+ accounts, engagement frequency and retention.
+- Vendasta churn study, 100k+ accounts, response frequency and retention.
 - Jepto, client-reporting disconnect: vocabulary mismatch, missing baselines, schema drift.

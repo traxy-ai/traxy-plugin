@@ -22,15 +22,17 @@
       "interface": {
         "displayName": "traxy",
         "shortDescription": "Lead research and campaigns",
-        "longDescription": "Research people and companies, work from imported lists, and draft campaigns you review in traxy. Every message needs your approval, and campaigns launch in the traxy app. Sign-in is OAuth. The package has no API key.",
+        "longDescription": "traxy helps B2B sales teams research leads and draft campaigns inside ChatGPT, using the data in their own traxy workspace.\n\nWhat you can do:\n- Research leads. Look up people and companies in your workspace, see how well each one matches your ideal customer profile, and read their role, company and recent public posts.\n- Build lead lists. Describe the audience you want in plain words, check a sample, then save it as a list or tag the leads you picked.\n- Draft campaigns. Plan a campaign's steps and write a message for each lead, then get a link to review it in traxy. Launching a campaign is always done by you in the traxy app. ChatGPT cannot launch one.\n- Approve messages one at a time. For leads you imported into traxy (CSV upload or the traxy API), you can review a message and approve it. Nothing is sent until you approve that message.\n- Handle replies. Answer a lead who has written back once you approve the text, and pause or stop a sequence for any lead.\n- Check results. See how your campaigns are performing.\n\nLimits:\n- ChatGPT cannot launch a campaign, turn one on, or switch on automatic sending.\n- ChatGPT can only start contact with leads you imported. For any other lead it declines and gives you a link to that lead in traxy.\n- It does not change integrations, sender limits or webhooks.\n\nYou need a traxy account. Sign-in uses OAuth, and the plugin stores no API key. Everything runs in the workspaces you choose to connect, with your own permissions.",
         "developerName": "traxy",
         "category": "Productivity",
         "websiteURL": "https://traxy.ai",
         "privacyPolicyURL": "https://traxy.ai/privacy-policy",
         "termsOfServiceURL": "https://traxy.ai/terms-of-service",
+        "supportURL": "https://traxy.ai/contact",
         "defaultPrompt": [
-          "Draft a campaign for a list I imported.",
-          "Show me who is on this list and what we know about them."
+          "Show the leads in my imported list that best match our ideal customer.",
+          "Draft a campaign for my imported list and give me the link to review it in traxy.",
+          "Show replies waiting in my inbox and draft answers for me to approve."
         ],
         "brandColor": "#a856f7",
         "composerIcon": "./assets/logo.png",
