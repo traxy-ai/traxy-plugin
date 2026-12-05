@@ -4,12 +4,11 @@ Research people and companies, work from imported lists, and draft campaigns you
 
 This folder is the ChatGPT package, version 0.2.0. It connects to https://api.traxy.ai/api/v1/mcp/chatgpt. Sign-in is OAuth. This folder has no API key and no request headers.
 
-Four skills are included:
+Three skills are included:
 
 - `skills/traxy-account` reads the ideal customer and proposes edits.
 - `skills/traxy-leads` keeps imported lists tidy.
 - `skills/traxy-workspace` covers the team and billing.
-- `skills/traxy-client-report` builds a client report from traxy data.
 
 Submit this folder to ChatGPT. The repository root is a different package and uses a different server. This repository does not submit itself.
 
