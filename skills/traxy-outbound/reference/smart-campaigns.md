@@ -14,6 +14,8 @@ When the person gives a rule that needs research ("only people with more than 5 
 
 Skip only by a rule the person agreed to. Never skip to get through a list faster. When a rule would skip most of the audience (say over 70%), tell the person before you skip and ask whether to loosen it.
 
+A skip is undone only by a person: **Add back to campaign** on the lead in Traxy (the campaign's Leads tab). A lead a person added back shows `addedBack: true` in `traxy_list_campaign_leads`: the rules apply to new leads, never to it. Write its messages; never skip it again. `traxy_skip_campaign_leads` and `traxy_decide_campaign_approval` with `SKIP` refuse it (`ADDED_BACK_BY_PERSON`); the person can still skip or remove it in Traxy.
+
 ## Variables: store what you found
 
 Store each finding with the lead as `customFields` when you write its messages (`traxy_set_lead_messages`, or `traxy_add_leads_to_campaign`): a key starts with a letter, then lowercase letters, digits and underscores, at most 40 characters. At most 20 keys, each value at most 500 characters.
