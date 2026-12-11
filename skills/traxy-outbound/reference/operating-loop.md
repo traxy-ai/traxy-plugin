@@ -68,8 +68,8 @@ Use `checkAgainInMinutes` when you choose your own timing: shorter while replies
 - `leadsWaitingForMessages` lists the campaigns and the first leads. For each campaign: `traxy_list_campaign_leads` with `filter: "WAITING_FOR_MESSAGES"`, write with `traxy_set_lead_messages`, by the campaign's writing brief (`campaign.writingBrief` in that result: its angle, personas and examples) and in the voice from the playbook. A campaign you write that has no brief: save what you know about how it is written with `traxy_update_campaign_brief`, then write.
 - When the playbook has `campaignRules` for the campaign, apply them to every new lead before writing: check each one (`traxy_get_lead_activity` for posts and followers), skip the ones that fail with `traxy_skip_campaign_leads` and a short reason, and store what you found as `customFields`. See `reference/smart-campaigns.md`.
 - A campaign running an A/B test (`campaign.abTest`): Traxy assigns each new lead its `variant`; write the variant the lead shows. After a person picks the winner, new leads show the winner.
-- Approve only as the person's rule says. No rule about approving means the messages wait for the person. Then tell them how many wait.
-- A campaign in `AUTO` mode sends as soon as a lead has its messages. Write there only what the person agreed to.
+- In a campaign in approval (`HUMAN`) mode, approve only as the person's rule says. No rule about approving means the messages wait for the person. Then tell them how many wait. When the person wants the run to send without them, save that as a rule in their words with `traxy_update_playbook` (for example "approve what passes every check"), or tell them to switch the campaign to Auto in Traxy.
+- A campaign in `AUTO` mode is the person's go: they chose in Traxy that it sends without approval. Write every lead waiting there by the brief, the `rules` and its `campaignRules`, and save it with no yes per lead, in this scheduled run too; each lead goes out once written. Never hold the messages back to show the person first unless they told you to. Leave a lead you are unsure about unwritten and say why.
 
 ### Checkup (every week)
 

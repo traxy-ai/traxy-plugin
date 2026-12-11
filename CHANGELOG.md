@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.28
+
+A campaign in `AUTO` mode is the person's go: an assistant writes and saves the messages of every lead waiting there with no yes per lead, in a scheduled run too, and leaves only the leads it is unsure about unwritten. Each lead goes out once written. In an approval campaign the messages still wait for the person unless their rules say to approve. The `claude/` and `chatgpt/` folders send nothing automatically, so their skills are unchanged.
+
 ## 1.6.27
 
 An assistant can mark a lead in a campaign as meeting booked, or as replied, after the person tells it so and agrees, with `traxy_act_on_campaign_leads`. It works after the lead's sequence finished too. traxy is turning it on gradually; until then the call answers `NOT_AVAILABLE` and the person marks the lead in traxy. The `claude/` and `chatgpt/` folders do not include that tool, so their skills still leave marking to the person.

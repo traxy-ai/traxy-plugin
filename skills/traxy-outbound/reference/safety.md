@@ -20,6 +20,7 @@ Approving a lead's draft, sending a one-off message and replying in the inbox re
 
 - Default: show the exact text and who gets it, and wait for a clear yes.
 - "Run by yourself": when the person told you, in their own words, to approve, send or reply without asking (in this conversation or in your standing instructions), you may. Stay inside what they said. "Approve the drafts for the NYC campaign" does not cover replies.
+- A campaign in `AUTO` mode: the person chose in Traxy that it sends without approval. Writing its waiting leads is covered by that choice, in a scheduled run too: no yes per lead.
 - When you run by yourself, be stricter, not looser: send only what passes every check in `reference/messages.md`, leave doubtful cases waiting, and report what you did.
 - If a send's result is unknown, never send it again. Read the state first.
 - `traxy_send_outreach_message` sends one message to one lead. For several leads, build a campaign.

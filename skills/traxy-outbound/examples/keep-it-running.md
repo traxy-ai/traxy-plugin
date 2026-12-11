@@ -53,7 +53,7 @@ checkAgainInMinutes: 30
 ```
 
 3. Replies first. `traxy_get_inbox_conversation`: the lead asks "what does this cost?". Price is a rule: the assistant does not answer. It leaves the reply for the person.
-4. Messages. `traxy_list_campaign_leads` with `filter: "WAITING_FOR_MESSAGES"`, then `traxy_set_lead_messages` for the 6 leads with `approve: true` for the 5 it is sure about. One lead works at a competitor: unsure, so its messages wait.
+4. Messages. `traxy_list_campaign_leads` with `filter: "WAITING_FOR_MESSAGES"`, then `traxy_set_lead_messages` for the 6 leads with `approve: true` for the 5 it is sure about. One lead works at a competitor: unsure, so its messages wait. Had the campaign been in `AUTO` mode, the run would write and save the 5 the same way, without `approve` and without asking anyone: each goes out once written. The unsure lead stays unwritten.
 5. Playbook:
 
 ```

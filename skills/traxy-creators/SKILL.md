@@ -2,12 +2,12 @@
 name: traxy-creators
 description: Each week, find creators to track so Traxy can find more leads, and prune tracked people who produce none. Use it when the user asks who to track, which creators to add, or which tracked profiles to remove.
 metadata:
-  version: "1.6.27"
+  version: "1.6.28"
 ---
 
 # Traxy creators
 
-Skill version 1.6.27. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.28. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 Once a week, look at who the workspace tracks and who else in the market is worth tracking. Add or remove a profile only after the person picks that person.
 
