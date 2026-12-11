@@ -2,12 +2,12 @@
 name: traxy-leads
 description: Keep a Traxy lead list tidy. Find likely duplicates and bad fits, and manage lists and tags. Apply a change only after the person agrees. Use it when the user asks to clean leads, remove duplicates, mark bad fits, or manage a lead list or view.
 metadata:
-  version: "1.6.27"
+  version: "1.6.28"
 ---
 
 # Traxy leads
 
-Skill version 1.6.27. It needs the traxy MCP server connected. Use only the tools your connection lists.
+Skill version 1.6.28. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
 This is list hygiene. It is not a campaign, and it is not a count of the whole workspace. Never page through leads to count or collect them.
 

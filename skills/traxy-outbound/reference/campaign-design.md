@@ -89,7 +89,7 @@ The default. You read each lead and write that lead's messages yourself, with Tr
 - Research each lead yourself before you write: `traxy_get_lead`, `traxy_list_lead_engagements`, `traxy_read_post` (the post they engaged with), and through `traxy_find_tools` when needed `traxy_list_lead_signals`, `traxy_get_lead_comments` (spends a LinkedIn request) and `traxy_probe_campaign_research`. Never hand the writing to `traxy_work_on_leads`: that is background research for leads outside a campaign.
 - `traxy_set_lead_messages` writes the messages of leads already in the campaign, up to 25 leads per call. `traxy_add_leads_to_campaign` puts chosen leads in, each with optional messages, whether or not the campaign's views hold them.
 - It needs you to come back: messages wait until you write them. For a big audience say so once, and that Traxy can write them instead if the person prefers.
-- In approval mode what you write waits for approval. In `AUTO` mode a lead is sent as soon as it has its messages, so write only what the person agreed to.
+- In approval mode what you write waits for approval. In `AUTO` mode a lead is sent as soon as it has its messages: the person chose that, so write and save each waiting lead with no yes per lead, in a scheduled run too, and leave the doubtful ones unwritten.
 - These tools also work on other campaigns: `traxy_set_lead_messages` replaces a waiting draft's text for many leads at once, the same job `traxy_rewrite_campaign_approval` does for one.
 - If your connection does not list them: build the campaign in approval mode with a plain base message as fixed text, and after launch rewrite each waiting draft with `traxy_rewrite_campaign_approval`.
 - See `reference/messages.md` and `examples/assistant-written-messages.md`.

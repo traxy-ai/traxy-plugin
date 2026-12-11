@@ -48,7 +48,7 @@ To rewrite well, read the lead: `traxy_get_lead`, `traxy_list_lead_signals` (wha
 
 Before you approve: show the person the drafts (lead, company, the first message) and get a yes for those drafts. If they told you to run by yourself ("approve the good ones", "handle approvals every morning"), approve the ones that pass your check, skip the wrong leads, and leave the doubtful ones waiting. Then report: how many approved, rewritten, skipped and left, with one line on why for the last two.
 
-`approve: true` on the rewrite tool rewrites and approves in one call. Use it only when the person already agreed to send what you write.
+`approve: true` on the rewrite tool rewrites and approves in one call. Use it only when the person already agreed to send what you write, or told you to run by yourself.
 
 ### Many leads at once
 
@@ -56,7 +56,7 @@ Before you approve: show the person the drafts (lead, company, the first message
 
 A lead in state `WAITING_FOR_MESSAGES` has no messages yet. It is not an approval: the approvals list and the approval counts in Traxy leave it out, and it cannot be approved. Once you write its messages it becomes `WAITING_FOR_APPROVAL`, and the person sees it under Needs approval.
 
-In a campaign in `AUTO` mode a lead is sent as soon as it has its messages. Write there only what the person agreed to.
+In a campaign in `AUTO` mode a lead is sent as soon as it has its messages. The person chose that mode in Traxy, so it is their go: write and save every lead waiting there by the campaign's writing brief, the playbook's `rules` and its `campaignRules`, with no yes per lead, in a scheduled run too. Never hold the messages back to show the person first unless they told you to. Leave a lead you are unsure about unwritten and say why.
 
 ### Errors
 
