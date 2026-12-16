@@ -121,8 +121,8 @@ const ramp = Array.from({ length: N }, (_, i) =>
   ),
 );
 console.log("\nordinal ramp (--ord-1 .. --ord-5), light -> dark:");
-let prevL = null,
-  hues = [];
+let prevL = null;
+const hues = [];
 ramp.forEach((h, i) => {
   const o = oklch(h),
     c = contrast(h, PAPER);
