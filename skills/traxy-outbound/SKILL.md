@@ -11,6 +11,10 @@ Traxy finds warm leads (people who engaged with posts the customer tracks, score
 
 Skill version 1.6.28. It needs the traxy MCP server connected. Use only the tools your connection lists.
 
+## Opt-outs and consent
+
+traxy helps you reach people who match your ideal customer profile. Nothing is sent without your approval: you review messages or campaigns before they go out. When a lead replies asking to stop or unsubscribe, traxy removes them from the campaign and cancels every message still queued for them, and they won't be contacted again. Every email traxy sends includes an unsubscribe line. Sending also stays within each channel's own limits.
+
 ## Flow control
 
 - Talk before heavy work: after at most 3–4 tool calls, give the person a one-line update. Before building a campaign, confirm the audience (headcount + 2–3 samples) in one message; then build.
