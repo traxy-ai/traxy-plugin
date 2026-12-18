@@ -9,6 +9,7 @@ For a common multi-step job `traxy_find_tools` also returns a `recipe` (the step
 | Run the lead-finding agent | `traxy_get_active_icp` → the person says yes (it uses capacity) → `traxy_start_agent_run` → check `traxy_get_agent_status` / `traxy_get_agent_run` every few minutes |
 | Find new people from a topic | `traxy_find_posts` (topics) → `traxy_add_lead` with `linkedinUrls` (up to 25, `fromPost` per author) → `traxy_add_leads_to_campaign` or `traxy_build_audience` |
 | Add people by LinkedIn URL | `traxy_add_lead` with `linkedinUrls` → `traxy_add_leads_to_campaign` with the ADDED leadIds |
+| Add the person's own list as they are (event attendees, customers), whatever their fit | Only when they ask, and only if `traxy_add_lead` offers `addAsIs`: `traxy_add_lead` with `addAsIs: true`, `linkedinUrls` as `{ linkedinUrl, firstName, lastName, position, companyName }` and a `listName` → `traxy_add_leads_to_campaign` with the ADDED and ALREADY_LEAD leadIds. Never change the lead criteria to get people in |
 | A post's engagers as leads | `traxy_preview_post_engagers` → yes → `traxy_qualify_linkedin_post` → `traxy_list_post_qualified_leads` |
 | Write messages for waiting leads | `traxy_get_work_queue` → `traxy_list_campaign_leads` → `traxy_set_lead_messages` |
 | Approve messages | `traxy_list_campaign_approvals` → `traxy_rewrite_campaign_approval` if needed → `traxy_decide_campaign_approval` |
@@ -65,7 +66,7 @@ Test result: `status` (`done`, `running`, `blocked`, `not_needed`), `current` (f
 | What a lead engaged with, and their exact comment | `traxy_list_lead_signals`, `traxy_list_lead_engagements` |
 | What a lead has been saying lately (spends a LinkedIn request) | `traxy_get_lead_comments` |
 | Look up leads: put every condition in `rules` and ask for one page (`limit` up to 200). Returns `total`; there is no next page, so never call it again and again to count or collect | `traxy_find_leads` |
-| Add people as leads from LinkedIn URLs: `linkedinUrls` with up to 25 per call, one outcome each (`ADDED`, `BELOW_LEAD_BAR`, `CAPACITY_FULL`, `NOT_ADDED`, `NOT_FOUND`, `REFUSED`, `FAILED`). Each added person uses capacity: confirm the list first | `traxy_add_lead` |
+| Add people as leads from LinkedIn URLs: `linkedinUrls` with up to 25 per call, one outcome each (`ADDED`, `BELOW_LEAD_BAR`, `CAPACITY_FULL`, `NOT_ADDED`, `NOT_FOUND`, `REFUSED`, `FAILED`). Each added person uses capacity: confirm the list first. With `addAsIs: true` (when offered, and only when the person asks) they are imported as they are: no score, no capacity, campaigns take them | `traxy_add_lead` |
 | Find posts about a topic and who wrote or engaged with them | `traxy_find_posts` |
 | Read the post a lead engaged with | `traxy_read_post` |
 | Other lead lookups (through `traxy_find_tools`) | `traxy_list_leads`, `traxy_list_lead_fields`, `traxy_list_lead_views` |
