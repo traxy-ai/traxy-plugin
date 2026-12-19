@@ -79,6 +79,7 @@ traxy accepts these callbacks without an extra allowlist entry:
 - ChatGPT, a per-connection callback: origin exactly `https://chatgpt.com` and a path of `/connector/oauth` or `/connector/oauth/<rest>` (no query, no fragment, no other host)
 - Grok Bot, from the shared Cursor/Grok OAuth client: `https://grok.com/connectors-oauth-exchange-code/` (exact, including the final slash)
 - Cursor: `cursor://anysphere.cursor-mcp/oauth/callback`, `https://www.cursor.com/agents/mcp/oauth/callback` and `https://www.cursor.com/bot/mcp/oauth/callback`
+- Zapier Public Directory app 253651: `https://zapier.com/dashboard/auth/oauth/return/App253651CLIAPI/` (exact, including the final slash)
 - A loopback redirect on `localhost` or `127.0.0.1` with an explicit port (Claude Code, Codex, and the Cursor desktop app use this shape)
 
 If sign-in stops with a redirect error, the client used a callback traxy has not allowed yet. Another https origin can be added with `CUSTOMER_MCP_OAUTH_ALLOWED_REDIRECT_ORIGINS`. That list is extra: the callbacks above do not need an entry.
