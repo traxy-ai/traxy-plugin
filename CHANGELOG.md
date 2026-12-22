@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.29
+
+An assistant may launch a campaign, turn one on, change how it sends, its sequence or destination, approve a plan, turn Add new leads or HeyReach on, pick an A/B winner and resume a sequence a person paused, each only on the person's explicit yes. traxy is turning this on gradually on the traxy MCP connector; until then, and on connections where a person does these, `traxy_launch_campaign` answers `launched: false` with the review link and the others answer `PERSON_ONLY` with a link, which the assistant gives the person. Billing, the plan and the team stay with a person. A campaign with a gift step launches only in the campaign builder. The `claude/` and `chatgpt/` folders still hand every launch to the person, so their skills are unchanged.
+
 ## 1.6.28
 
 A campaign in `AUTO` mode is the person's go: an assistant writes and saves the messages of every lead waiting there with no yes per lead, in a scheduled run too, and leaves only the leads it is unsure about unwritten. Each lead goes out once written. In an approval campaign the messages still wait for the person unless their rules say to approve. The `claude/` and `chatgpt/` folders send nothing automatically, so their skills are unchanged.
