@@ -13,8 +13,8 @@ Answer questions about the team and the plan by sending the person to the traxy 
 
 ## How to look
 
-1. Team. This connection cannot read or change who is on the team. Send the person to https://app.traxy.ai/settings/team.
-2. Billing. This connection cannot read the plan or change it. Send the person to https://app.traxy.ai/settings/billing.
+1. Team. This connection cannot read or change who is on the team. Send the person to Settings > Team in the traxy app.
+2. Billing. This connection cannot read the plan or change it. Send the person to Settings > Billing in the traxy app.
 
 Do not invent a price or a seat count. If the tool does not return it, say you cannot see it.
 
