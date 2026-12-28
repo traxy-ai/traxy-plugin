@@ -13,8 +13,8 @@ This is list hygiene for imported lists. It is not a campaign, and it is not a c
 
 ## A hygiene pass
 
-1. A bad fit is someone who misses the ideal customer the person describes. This connection cannot read or change that ideal customer. They edit it at https://app.traxy.ai/icp.
-2. Duplicates. Use `traxy_find_leads` for one page. A duplicate is the same profile URL on more than one row of that page. Say what you saw. A single page does not prove the workspace has no duplicates. There is no merge tool. To drop an extra, or to mark a lead good, bad, or done, the person does that at https://app.traxy.ai/leads after they agree which row to keep. Do not mark leads from this connection.
+1. A bad fit is someone who misses the ideal customer the person describes. This connection cannot read or change that ideal customer. They edit it on the ICP page in the traxy app.
+2. Duplicates. Use `traxy_find_leads` for one page. A duplicate is the same profile URL on more than one row of that page. Say what you saw. A single page does not prove the workspace has no duplicates. There is no merge tool. To drop an extra, or to mark a lead good, bad, or done, the person does that on the Leads page in the traxy app after they agree which row to keep. Do not mark leads from this connection.
 3. Bad fits. Show 2 or 3 leads that miss the ideal customer, with the field they miss. Mark them bad only after the person says those leads are bad fits. Good and bad teach the model. Done takes a lead out of the active list. A lead already in a campaign stays in that campaign. Say so. Do not continue a paused lead, and do not add people from a post or a profile.
 4. Lists. Save a view with `traxy_save_lead_view` only when the person asks for a saved list. Tag with `traxy_tag_leads` only the leads they named, after they agree to the tag. A tag view is for a hand-picked list. A filter view is for "everyone who matches".
 5. Clients, and leads already Done, stay as they are unless the person names them.

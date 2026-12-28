@@ -13,7 +13,7 @@ Once a week, look at who the workspace sells to. Change something only after the
 
 ## The weekly pass
 
-1. This connection cannot read or change the ideal customer. Ask the person what it is, and send them to https://app.traxy.ai/icp for the saved criteria. Use Required and Preferred in words, never Strict or Weighted.
+1. This connection cannot read or change the ideal customer. Ask the person what it is, and send them to the ICP page in the traxy app for the saved criteria. Use Required and Preferred in words, never Strict or Weighted.
 2. When what they describe and the recent leads disagree, propose one change in words. They make that change, and any cleanup of leads already waiting, on that page. Do not change the ideal customer from this connection.
 
 End with the ideal customer in plain words and one change you recommend. If they want no change, say that and stop. Do not read or change sender settings from this connection.
